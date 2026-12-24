@@ -1,4 +1,4 @@
-const recordModules = import.meta.glob("../../output/Kelas */data/*.json", {
+const classDataModules = import.meta.glob("../../output/Kelas */data.json", {
   eager: true,
   import: "default",
 });
@@ -18,23 +18,40 @@ export function getClassNumber(className) {
   return Number(className.match(/12\.(\d+)$/)?.[1] ?? "1");
 }
 
+function resolvePhotoPath(className, order) {
+  const basePath = `output/${className}/images/${order}.`;
+  for (const extension of ["webp", "png", "jpg", "jpeg"]) {
+    const candidate = `${basePath}${extension}`;
+    if (photoUrls[`../../${candidate}`]) {
+      return candidate;
+    }
+  }
+  return `${basePath}webp`;
+}
+
 function buildArchives() {
   const result = {};
 
-  for (const [path, person] of Object.entries(recordModules)) {
-    const className = path.match(/\/(Kelas 12\.\d+)\/data\/\d+\.json$/)?.[1];
-    if (!className) continue;
+  for (const [path, data] of Object.entries(classDataModules)) {
+    const className = path.match(/\/(Kelas 12\.\d+)\/data\.json$/)?.[1];
+    if (!className || !data || typeof data !== "object") continue;
 
-    result[className] ??= {};
-    const page = String(person.page);
-    result[className][page] ??= [];
-    result[className][page].push(person);
-  }
+    const classArchive = {};
+    for (const [pageKey, people] of Object.entries(data)) {
+      const pageMatch = pageKey.match(/^page(\d+)$/);
+      if (!pageMatch || !Array.isArray(people) || people.length === 0) continue;
 
-  for (const archive of Object.values(result)) {
-    for (const people of Object.values(archive)) {
-      people.sort((first, second) => Number(first.id) - Number(second.id));
+      const pageNumber = pageMatch[1];
+      classArchive[pageNumber] = people.map((person) => ({
+        ...person,
+        id: String(person.order),
+        page: Number(pageNumber),
+        class: className,
+        photo: resolvePhotoPath(className, person.order),
+      }));
     }
+
+    result[className] = classArchive;
   }
 
   return result;

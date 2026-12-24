@@ -1,7 +1,6 @@
 import tornPaper from "../assets/torn-paper-clip.svg";
 import arrowIcon from "../assets/arrow.svg";
 import { getClassNumber, getCoverUrl, getPhotoUrl } from "../data/archives.js";
-import PageFrame from "./PageFrame.jsx";
 
 function ArrowIcon({ direction = "prev" }) {
   return (
@@ -50,8 +49,6 @@ export default function PageSlide({
       className={`page-slide class-theme-${classNumber}`}
       aria-label={`Page ${pageIndex + 1}`}
     >
-      <PageFrame classNumber={classNumber} />
-
       <section className="cover" aria-label="Yearbook cover">
         <img className="cover-paper" src={tornPaper} alt="" aria-hidden="true" />
         {coverUrl && <img className="cover-image" src={coverUrl} alt="" aria-hidden="false" />}
@@ -86,12 +83,6 @@ export default function PageSlide({
           <Portrait key={person.id} person={person} index={index} />
         ))}
       </section>
-
-      <footer className="yearbook-footer" aria-label="Yearbook footer">
-        <span />
-        <strong>EXVERTY 33</strong>
-        <span />
-      </footer>
     </section>
   );
 }

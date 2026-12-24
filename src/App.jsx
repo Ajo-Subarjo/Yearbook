@@ -1,9 +1,11 @@
 import { useRef, useState } from "react";
 import Header from "./components/Header.jsx";
+import PageFrame from "./components/PageFrame.jsx";
 import PageSlide from "./components/PageSlide.jsx";
 import {
   archives,
   classNames,
+  getClassNumber,
   getPageNumbers,
   getStartingPage,
 } from "./data/archives.js";
@@ -12,6 +14,7 @@ export default function App() {
   const [activeClass, setActiveClass] = useState(classNames[0]);
   const [isClassMenuOpen, setIsClassMenuOpen] = useState(false);
   const archive = archives[activeClass] ?? {};
+  const classNumber = getClassNumber(activeClass);
   const pageNumbers = getPageNumbers(archive);
   const [activeIndex, setActiveIndex] = useState(() => getStartingPage(pageNumbers));
   const [dragOffset, setDragOffset] = useState(0);
@@ -79,6 +82,7 @@ export default function App() {
       />
 
       <main className="yearbook">
+        <PageFrame classNumber={classNumber} />
         <section
           className="page-window"
           aria-label="Yearbook pages"
@@ -104,6 +108,12 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <footer className="yearbook-footer" aria-label="Yearbook footer">
+          <span />
+          <strong>EXVERTY 33</strong>
+          <span />
+        </footer>
       </main>
     </>
   );

@@ -17,14 +17,13 @@ function yearbookRoutes() {
         classDirectories
           .filter((entry) => entry.isDirectory() && /^Kelas 12\.\d+$/.test(entry.name))
           .map(async (entry) => {
-            const dataDirectory = join(outputDirectory, entry.name, "data");
-            const files = await readdir(dataDirectory);
-            const numericFiles = files.filter((file) => /^\d+\.json$/.test(file));
-            const records = await Promise.all(
-              numericFiles.map((file) => readFile(join(dataDirectory, file), "utf8")),
-            );
+            const dataFile = join(outputDirectory, entry.name, "data.json");
+            const raw = await readFile(dataFile, "utf8");
+            const data = JSON.parse(raw);
 
-            return new Set(records.map((record) => JSON.parse(record).page)).size;
+            return Object.entries(data).filter(
+              ([key, people]) => /^page\d+$/.test(key) && Array.isArray(people) && people.length > 0,
+            ).length;
           }),
       );
 
