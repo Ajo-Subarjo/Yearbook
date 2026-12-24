@@ -1,0 +1,486 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #202020;
+  color: #e5e5e5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 14% 17%, rgb(255 255 255 / 10%) 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 31%, rgb(255 255 255 / 7%) 0 1px, transparent 2px),
+    linear-gradient(145deg, transparent 24%, rgb(255 255 255 / 2%) 25%, transparent 26%),
+    linear-gradient(135deg, #242424 0%, #303030 52%, #1d1d1d 100%);
+  background-size: 43px 43px, 61px 61px, 180px 180px, auto;
+}
+
+.headbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  width: 100%;
+  height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+  padding-inline: 16px;
+  border-bottom: 1px solid #454545;
+  background: #262626;
+}
+
+.headbar-title {
+  color: #bdbdbd;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.kelas-menu {
+  position: relative;
+}
+
+.kelas-menu-button {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #4b4b4b;
+  background: #292929;
+  color: #aaa;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.kelas-menu-button strong {
+  color: #ededed;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kelas-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  width: 148px;
+  max-height: min(420px, calc(100svh - 78px));
+  overflow-y: auto;
+  border: 1px solid #4b4b4b;
+  background: #242424;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 35%);
+}
+
+.kelas-options button {
+  min-height: 38px;
+  border: 0;
+  border-bottom: 1px solid #383838;
+  background: transparent;
+  color: #c7c7c7;
+  text-align: left;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.kelas-options button:last-child {
+  border-bottom: 0;
+}
+
+.kelas-options button:hover,
+.kelas-options button.active {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+.yearbook {
+  width: 100%;
+  min-height: calc(100svh - 56px);
+  margin-inline: auto;
+  padding: 0;
+}
+
+.cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.82;
+  border: 0;
+  background: none;
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 48%));
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 24%, rgb(0 0 0 / 6%) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 73% 68%, rgb(0 0 0 / 5%) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 46% 12%, rgb(255 255 255 / 35%) 0 1px, transparent 1.8px),
+    linear-gradient(155deg, #e7e3da 0%, #dcd7cd 55%, #cec8bc 100%);
+  background-size: 29px 29px, 37px 37px, 43px 43px, auto;
+  clip-path: polygon(
+    0% 1.8%, 2.5% 0.6%, 4.8% 1.9%, 7.2% 0.4%, 10.5% 1.6%, 13% 0.9%,
+    15.8% 2.3%, 18.6% 0.5%, 21.5% 1.4%, 25% 0.3%, 28.4% 1.9%, 31.2% 0.7%,
+    34.8% 1.6%, 38% 0.2%, 41.5% 1.8%, 44.2% 0.8%, 47.6% 2.1%, 51% 0.4%,
+    54.4% 1.5%, 57.8% 0.6%, 61% 2.2%, 64.6% 0.5%, 68.2% 1.7%, 71.5% 0.3%,
+    74.8% 1.9%, 78.4% 0.8%, 81.6% 2.4%, 85.2% 0.5%, 88.6% 1.6%, 91.8% 0.4%,
+    95.4% 2.0%, 97.8% 0.7%, 100% 1.6%,
+    99.4% 6%, 98.5% 11.5%, 99.7% 17%, 98.6% 23.5%, 99.8% 30%, 98.4% 37%,
+    99.5% 44%, 98.7% 51%, 99.9% 58%, 98.5% 65.5%, 99.6% 72.5%, 98.4% 79.5%,
+    99.7% 86%, 98.7% 92.5%, 99.8% 98.2%,
+    97.6% 99.4%, 94.8% 97.9%, 91.4% 99.6%, 88.2% 98.1%, 84.6% 99.7%,
+    81.2% 97.8%, 77.5% 99.3%, 74% 98.2%, 70.6% 99.8%, 67.2% 98.1%,
+    63.8% 99.5%, 60.2% 98.3%, 56.5% 99.7%, 53% 98.0%, 49.4% 99.6%,
+    45.8% 98.2%, 42.4% 99.8%, 38.8% 98.1%, 35.2% 99.4%, 31.8% 97.9%,
+    28.4% 99.6%, 24.8% 98.0%, 21.2% 99.5%, 17.8% 97.8%, 14.4% 99.4%,
+    11% 98.2%, 7.6% 99.7%, 4.2% 98.0%, 1.8% 99.3%, 0% 98.2%,
+    1.3% 93%, 0.2% 86.5%, 1.5% 80%, 0.4% 73%, 1.4% 66%, 0.1% 58.5%,
+    1.6% 51%, 0.3% 44%, 1.4% 37%, 0.2% 29.5%, 1.5% 22.5%, 0.4% 15.5%,
+    1.3% 9%
+  );
+  pointer-events: none;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: max(9px, 3.6%) max(9px, 2.4%) max(15px, 5.2%);
+  z-index: 1;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 4%), transparent 42%),
+    radial-gradient(circle at 20% 32%, rgb(255 255 255 / 12%) 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 18%, rgb(255 255 255 / 9%) 0 1px, transparent 2px),
+    #303030;
+  background-size: auto, 31px 31px, 43px 43px, auto;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 28%),
+    inset 0 2px 12px rgb(0 0 0 / 35%);
+  pointer-events: none;
+}
+
+.cover > img {
+  position: absolute;
+  inset: max(9px, 3.6%) max(9px, 2.4%) max(15px, 5.2%);
+  z-index: 2;
+  display: block;
+  width: calc(100% - (max(9px, 2.4%) * 2));
+  height: calc(100% - max(9px, 3.6%) - max(15px, 5.2%));
+  object-fit: cover;
+}
+
+.page-control {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: -35px auto 10px;
+  padding: 4px 8px;
+  border: 2px solid #545454;
+  background: #d3cdc1;
+  border-radius: 12px;
+}
+
+.page-arrow {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.page-arrow-icon {
+  display: block;
+  width: 24px;
+  height: auto;
+}
+
+.page-arrow-icon.is-next {
+  transform: scaleX(-1);
+}
+
+.page-arrow:active {
+  background: #3b3b3b;
+}
+
+.page-number {
+  padding-top: 5px;
+  display: flex;
+  min-width: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #eee;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+.page-divider {
+  color: #777;
+}
+
+.page-total {
+  color: #999;
+}
+
+.page-window {
+  width: 100%;
+  min-height: calc(100svh - 56px);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.page-window:active {
+  cursor: grabbing;
+}
+
+.page-track {
+  display: flex;
+  width: 100%;
+  min-height: calc(100svh - 56px);
+  align-items: stretch;
+  transition: transform 360ms cubic-bezier(0.22, 0.68, 0, 1);
+  will-change: transform;
+}
+
+.page-track.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.page-slide {
+  --frame-inset: 6px;
+  --corner-size: 36px;
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 100%;
+  min-height: calc(100svh - 56px);
+  position: relative;
+  overflow: hidden;
+  padding: 30px 20px 16px;
+  border: 0;
+  background:
+    radial-gradient(circle at 12% 20%, rgb(255 255 255 / 16%) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 38%, rgb(255 255 255 / 12%) 0 1px, transparent 2px),
+    linear-gradient(32deg, transparent 48%, rgb(255 255 255 / 4%) 49%, transparent 50%),
+    linear-gradient(145deg, #353535 0%, #292929 58%, #202020 100%);
+  background-size: 39px 39px, 57px 57px, 230px 230px, auto;
+  box-shadow: none;
+}
+
+.page-slide::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background:
+    linear-gradient(135deg, transparent 49.7%, rgb(255 255 255 / 18%) 50%, transparent 50.3%) 0 0 / 290px 290px,
+    radial-gradient(circle, rgb(255 255 255 / 28%) 0 1px, transparent 1.5px) 48px 30px / 83px 83px;
+}
+
+.page-slide > * {
+  position: relative;
+  z-index: 1;
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 20px;
+  padding: 0 0 10px;
+}
+
+.portrait-card {
+  min-width: 0;
+}
+
+.portrait-frame {
+  width: 100%;
+}
+
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.portrait-caption {
+  min-height: 58px;
+  padding: 7px 2px 0;
+  color: #bdbdbd;
+}
+
+.portrait-caption h2 {
+  margin: 0 0 4px;
+  color: #eee;
+  font-size: clamp(9px, 2.5vw, 12px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.portrait-caption p {
+  overflow: hidden;
+  margin: 2px 0 0;
+  color: #b0b8c1;
+  font-size: clamp(8px, 2.15vw, 10px);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  color: rgb(245 245 245 / 88%);
+  pointer-events: none;
+}
+
+.page-frame .frame-corner {
+  position: absolute;
+  width: var(--corner-size);
+  height: var(--corner-size);
+  overflow: visible;
+}
+
+.page-frame .frame-corner path {
+  vector-effect: non-scaling-stroke;
+}
+
+.page-frame .frame-corner.is-tl {
+  top: var(--frame-inset);
+  left: var(--frame-inset);
+}
+
+.page-frame .frame-corner.is-tr {
+  top: var(--frame-inset);
+  right: var(--frame-inset);
+  transform: scaleX(-1);
+}
+
+.page-frame .frame-corner.is-bl {
+  bottom: var(--frame-inset);
+  left: var(--frame-inset);
+  transform: scaleY(-1);
+}
+
+.page-frame .frame-corner.is-br {
+  bottom: var(--frame-inset);
+  right: var(--frame-inset);
+  transform: scale(-1, -1);
+}
+
+/* Class 10 masking tape accent echoing its taped portrait frame */
+.frame-tape {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 48px;
+  height: 12px;
+  margin-left: -24px;
+  background: rgb(232 228 220 / 26%);
+  border-inline: 1px solid rgb(255 255 255 / 22%);
+  transform: rotate(-1.5deg);
+}
+
+.yearbook-footer {
+  display: grid;
+  width: 100%;
+  max-width: 240px;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: auto auto 0;
+  padding-top: 6px;
+  color: #d4dce3;
+  text-align: center;
+}
+
+.yearbook-footer span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(212 220 227 / 55%));
+}
+
+.yearbook-footer span:last-child {
+  transform: scaleX(-1);
+}
+
+.yearbook-footer strong {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+@media (min-width: 600px) {
+  .yearbook {
+    padding: 0;
+  }
+
+  .page-slide {
+    --frame-inset: 8px;
+    --corner-size: 52px;
+    padding: 40px 28px 20px;
+  }
+
+  .frame-tape {
+    top: 6px;
+    width: 64px;
+    height: 15px;
+    margin-left: -32px;
+  }
+
+  .people-grid {
+    column-gap: 22px;
+    row-gap: 28px;
+    padding-bottom: 14px;
+  }
+
+  .yearbook-footer {
+    max-width: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
