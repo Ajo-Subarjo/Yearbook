@@ -1,0 +1,87 @@
+.headbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  width: 100%;
+  height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--palette-2);
+  background: var(--palette-1);
+}
+
+.headbar-title {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--palette-5);
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.headbar-title:hover {
+  color: var(--palette-7);
+}
+
+.kelas-menu {
+  position: relative;
+}
+
+.kelas-menu-button {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--palette-3);
+  background: var(--palette-2);
+  color: var(--palette-5);
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.kelas-menu-button strong {
+  color: var(--palette-7);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kelas-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  width: 148px;
+  max-height: min(420px, calc(100svh - 78px));
+  overflow-y: auto;
+  border: 1px solid var(--palette-3);
+  background: var(--palette-1);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 35%);
+}
+
+.kelas-options button {
+  min-height: 38px;
+  border: 0;
+  border-bottom: 1px solid var(--palette-2);
+  background: transparent;
+  color: var(--palette-6);
+  text-align: left;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.kelas-options button:last-child {
+  border-bottom: 0;
+}
+
+.kelas-options button:hover,
+.kelas-options button.active {
+  background: var(--palette-2);
+  color: var(--palette-7);
+}

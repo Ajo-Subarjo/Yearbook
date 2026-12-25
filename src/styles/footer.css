@@ -1,0 +1,38 @@
+.yearbook-footer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: calc(100% - 64px);
+  max-width: 240px;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: auto auto 16px;
+  padding-top: 6px;
+  color: var(--palette-6);
+  text-align: center;
+  pointer-events: none;
+}
+
+.yearbook-footer span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--palette-4));
+}
+
+.yearbook-footer span:last-child {
+  transform: scaleX(-1);
+}
+
+.yearbook-footer strong {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+@media (min-width: 600px) {
+  .yearbook-footer {
+    margin-bottom: 20px;
+    max-width: 300px;
+  }
+}

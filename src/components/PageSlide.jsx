@@ -1,6 +1,6 @@
 import tornPaper from "../assets/torn-paper-clip.svg";
 import arrowIcon from "../assets/arrow.svg";
-import { getClassNumber, getCoverUrl, getPhotoUrl } from "../data/archives.js";
+import { getCoverUrl } from "../data/archives.js";
 
 function ArrowIcon({ direction = "prev" }) {
   return (
@@ -13,16 +13,19 @@ function ArrowIcon({ direction = "prev" }) {
   );
 }
 
-function Portrait({ person, index }) {
+function Portrait({ person, index, isEager }) {
   return (
     <article className="portrait-card">
       <div className="portrait-frame">
-        <img
-          src={getPhotoUrl(person.photo)}
-          alt={person.name}
-          loading={index < 3 ? "eager" : "lazy"}
-          draggable="false"
-        />
+        {person.photoUrl && (
+          <img
+            src={person.photoUrl}
+            alt={person.name}
+            loading={isEager && index < 3 ? "eager" : "lazy"}
+            decoding="async"
+            draggable="false"
+          />
+        )}
       </div>
       <div className="portrait-caption">
         <h2>{person.name}</h2>
@@ -34,24 +37,31 @@ function Portrait({ person, index }) {
 }
 
 export default function PageSlide({
-  pageNumber,
   pageIndex,
   people,
   pageCount,
   onChangePage,
   activeClass,
+  isActivePage,
+  shouldRenderImages,
 }) {
-  const classNumber = getClassNumber(activeClass);
-  const coverUrl = getCoverUrl(activeClass, pageIndex + 1);
+  const coverUrl = shouldRenderImages ? getCoverUrl(activeClass, pageIndex + 1) : undefined;
 
   return (
     <section
-      className={`page-slide class-theme-${classNumber}`}
+      className="page-slide"
       aria-label={`Page ${pageIndex + 1}`}
     >
       <section className="cover" aria-label="Yearbook cover">
         <img className="cover-paper" src={tornPaper} alt="" aria-hidden="true" />
-        {coverUrl && <img className="cover-image" src={coverUrl} alt="" aria-hidden="false" />}
+        {coverUrl && (
+          <img
+            className="cover-image"
+            src={coverUrl}
+            alt=""
+            decoding="async"
+          />
+        )}
       </section>
 
       <nav className="page-control" aria-label="Browse yearbook pages">
@@ -79,9 +89,15 @@ export default function PageSlide({
       </nav>
 
       <section className="people-grid" aria-label={`Portraits on page ${pageIndex + 1}`}>
-        {people.map((person, index) => (
-          <Portrait key={person.id} person={person} index={index} />
-        ))}
+        {shouldRenderImages &&
+          people.map((person, index) => (
+            <Portrait
+              key={person.id}
+              person={person}
+              index={index}
+              isEager={isActivePage}
+            />
+          ))}
       </section>
     </section>
   );

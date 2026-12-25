@@ -1,0 +1,247 @@
+.school-gallery {
+  width: 100%;
+  max-width: 600px;
+  margin: 18px auto 36px;
+  padding-inline: 12px;
+}
+
+.school-gallery-title {
+  margin: 0 0 18px;
+  color: var(--palette-7);
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(20px, 6vw, 30px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.school-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1fr;
+  gap: clamp(20px, 6vw, 34px) clamp(14px, 4.5vw, 26px);
+  align-items: center;
+  justify-items: center;
+}
+
+.school-gallery-grid.is-wali-kelas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 4.5vw, 26px) clamp(10px, 3vw, 18px);
+}
+
+.school-gallery-grid.is-wali-kelas .school-spot {
+  width: 100%;
+}
+
+.school-gallery-grid.is-heritage {
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "selatan aula utara"
+    "kiri-ro aula kanan-uks";
+}
+
+.school-gallery-grid.is-corner {
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "top-left wide wide"
+    "jurnalistik lapang ruang-guru"
+    "l-bio l-kom koridor";
+}
+
+.school-spot {
+  display: flex;
+  flex-direction: column;
+  width: 88%;
+  margin: 0;
+  min-width: 0;
+}
+
+.school-spot.is-selatan {
+  grid-area: selatan;
+  transform: translate(-3px, 4px) rotate(-3deg);
+}
+
+.school-spot.is-kiri-ro {
+  grid-area: kiri-ro;
+  transform: translate(3px, -2px) rotate(2.5deg);
+}
+
+.school-spot.is-aula {
+  grid-area: aula;
+  width: 92%;
+  height: 92%;
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.school-spot.is-utara {
+  grid-area: utara;
+  transform: translate(3px, 3px) rotate(3deg);
+}
+
+.school-spot.is-kanan-uks {
+  grid-area: kanan-uks;
+  transform: translate(-2px, 2px) rotate(-2.5deg);
+}
+
+.school-spot.is-top-left {
+  grid-area: top-left;
+  transform: translate(-2px, 2px) rotate(-2deg);
+}
+
+.school-spot.is-wide {
+  grid-area: wide;
+  width: 95%;
+  transform: translate(2px, -1px) rotate(1deg);
+}
+
+.school-spot.is-wide .school-spot-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.school-spot.is-wide .school-spot-tape {
+  width: clamp(44px, 12vw, 68px);
+}
+
+.school-spot.is-jurnalistik {
+  grid-area: jurnalistik;
+  transform: translate(-2px, 3px) rotate(2deg);
+}
+
+.school-spot.is-lapang {
+  grid-area: lapang;
+  transform: translate(1px, -3px) rotate(-2deg);
+}
+
+.school-spot.is-ruang-guru {
+  grid-area: ruang-guru;
+  transform: translate(2px, 2px) rotate(2.5deg);
+}
+
+.school-spot.is-l-bio {
+  grid-area: l-bio;
+  transform: translate(-3px, 2px) rotate(-3deg);
+}
+
+.school-spot.is-l-kom {
+  grid-area: l-kom;
+  transform: translate(2px, -2px) rotate(1.5deg);
+}
+
+.school-spot.is-koridor {
+  grid-area: koridor;
+  transform: translate(3px, 3px) rotate(-2.5deg);
+}
+
+.school-spot-label {
+  margin-bottom: 8px;
+  color: var(--palette-6);
+  font-size: clamp(9px, 2.5vw, 12px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.school-spot-frame {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 1px solid var(--palette-5);
+  background: var(--palette-7);
+  cursor: pointer;
+}
+
+.school-spot.is-aula .school-spot-frame {
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+
+.school-spot-tape {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  z-index: 2;
+  width: clamp(28px, 8vw, 44px);
+  height: 13px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: rgb(217 217 217 / 55%);
+  border-inline: 1px solid rgb(242 242 242 / 70%);
+  pointer-events: none;
+}
+
+.school-spot-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.school-spot-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--palette-7);
+}
+
+.school-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(20 20 20 / 82%);
+}
+
+.school-lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.school-lightbox-frame {
+  width: min(86vw, 420px);
+  max-height: 76svh;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--palette-6);
+  background: var(--palette-7);
+  overflow: hidden;
+}
+
+.school-lightbox-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.school-lightbox-label {
+  margin: 0;
+  color: var(--palette-7);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.school-lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 41;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--palette-4);
+  border-radius: 50%;
+  background: var(--palette-1);
+  color: var(--palette-7);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}

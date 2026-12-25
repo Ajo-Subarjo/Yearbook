@@ -18,15 +18,12 @@ export function getClassNumber(className) {
   return Number(className.match(/12\.(\d+)$/)?.[1] ?? "1");
 }
 
-function resolvePhotoPath(className, order) {
-  const basePath = `output/${className}/images/${order}.`;
+function resolvePhotoUrl(className, order) {
+  const basePath = `../../output/${className}/images/${order}.`;
   for (const extension of ["webp", "png", "jpg", "jpeg"]) {
-    const candidate = `${basePath}${extension}`;
-    if (photoUrls[`../../${candidate}`]) {
-      return candidate;
-    }
+    const url = photoUrls[`${basePath}${extension}`];
+    if (url) return url;
   }
-  return `${basePath}webp`;
 }
 
 function buildArchives() {
@@ -41,13 +38,12 @@ function buildArchives() {
       const pageMatch = pageKey.match(/^page(\d+)$/);
       if (!pageMatch || !Array.isArray(people) || people.length === 0) continue;
 
-      const pageNumber = pageMatch[1];
-      classArchive[pageNumber] = people.map((person) => ({
-        ...person,
+      classArchive[pageMatch[1]] = people.map((person) => ({
         id: String(person.order),
-        page: Number(pageNumber),
-        class: className,
-        photo: resolvePhotoPath(className, person.order),
+        name: person.name,
+        location: person.location,
+        instagram: person.instagram,
+        photoUrl: resolvePhotoUrl(className, person.order),
       }));
     }
 
@@ -63,9 +59,16 @@ export const classNames = Object.keys(archives).sort(
   (first, second) => getClassNumber(first) - getClassNumber(second),
 );
 
-export function getPhotoUrl(photoPath) {
-  return photoUrls[`../../${photoPath}`];
-}
+export const classEntries = classNames.map((className) => {
+  const archive = archives[className] ?? {};
+  const pageNumbers = getPageNumbers(archive);
+  return {
+    className,
+    classNumber: getClassNumber(className),
+    archive,
+    pageNumbers,
+  };
+});
 
 export function getCoverUrl(className, pageNumber) {
   const coverPath = `../../output/${className}/cover/${pageNumber}.`;

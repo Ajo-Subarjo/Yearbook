@@ -1,13 +1,18 @@
+import "../styles/header.css";
+
 export default function Header({
   classNames,
   activeClass,
   isMenuOpen,
   onToggleMenu,
   onSelectClass,
+  onGoHome,
 }) {
   return (
     <header className="headbar">
-      <span className="headbar-title">YEARBOOK</span>
+      <button className="headbar-title" type="button" onClick={onGoHome}>
+        YEARBOOK
+      </button>
       <div className="kelas-menu">
         <button
           className="kelas-menu-button"
