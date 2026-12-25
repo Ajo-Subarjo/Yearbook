@@ -1,3 +1,4 @@
+
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { defineConfig } from "vite";
@@ -11,26 +12,38 @@ function yearbookRoutes() {
     name: "yearbook-routes",
     enforce: "post",
     apply: "build",
+
     async buildStart() {
-      const classDirectories = await readdir(outputDirectory, { withFileTypes: true });
+      const classDirectories = await readdir(outputDirectory, {
+        withFileTypes: true,
+      });
+
       const pageCounts = await Promise.all(
         classDirectories
-          .filter((entry) => entry.isDirectory() && /^Kelas 12\.\d+$/.test(entry.name))
+          .filter(
+            (entry) =>
+              entry.isDirectory() && /^Kelas 12\.\d+$/.test(entry.name),
+          )
           .map(async (entry) => {
             const dataFile = join(outputDirectory, entry.name, "data.json");
             const raw = await readFile(dataFile, "utf8");
             const data = JSON.parse(raw);
 
             return Object.entries(data).filter(
-              ([key, people]) => /^page\d+$/.test(key) && Array.isArray(people) && people.length > 0,
+              ([key, people]) =>
+                /^page\d+$/.test(key) &&
+                Array.isArray(people) &&
+                people.length > 0,
             ).length;
           }),
       );
 
       pageCount = Math.max(0, ...pageCounts);
     },
+
     async generateBundle(_, bundle) {
       const entryPage = bundle["index.html"];
+
       if (!entryPage || entryPage.type !== "asset") {
         throw new Error("Vite did not emit the yearbook entry page.");
       }
@@ -47,6 +60,7 @@ function yearbookRoutes() {
 }
 
 export default defineConfig({
+  base: "/Yearbook/",
   publicDir: false,
   plugins: [react(), yearbookRoutes()],
 });
