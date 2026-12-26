@@ -39,6 +39,72 @@
     "kiri-ro aula kanan-uks";
 }
 
+.school-gallery.is-heritage-gallery .school-spot.is-aula {
+  position: relative;
+  z-index: 2;
+  --heritage-order: 0;
+}
+
+.school-gallery.is-heritage-gallery .school-spot.is-selatan {
+  z-index: 1;
+  --heritage-order: 1;
+  --reveal-x: 130%;
+  --reveal-y: 78%;
+}
+
+.school-gallery.is-heritage-gallery .school-spot.is-utara {
+  z-index: 1;
+  --heritage-order: 2;
+  --reveal-x: -130%;
+  --reveal-y: 78%;
+}
+
+.school-gallery.is-heritage-gallery .school-spot.is-kiri-ro {
+  z-index: 1;
+  --heritage-order: 3;
+  --reveal-x: 130%;
+  --reveal-y: -78%;
+}
+
+.school-gallery.is-heritage-gallery .school-spot.is-kanan-uks {
+  z-index: 1;
+  --heritage-order: 4;
+  --reveal-x: -130%;
+  --reveal-y: -78%;
+}
+
+.school-gallery.is-heritage-gallery .school-spot:not(.is-aula) {
+  opacity: 1;
+  translate: var(--reveal-x) var(--reveal-y);
+  transition:
+    opacity 250ms ease,
+    translate 900ms cubic-bezier(0.6, -0.28, 0.735, 0.045);
+  transition-delay: 0ms, calc(var(--heritage-order) * 50ms);
+}
+
+.school-gallery.is-heritage-gallery .school-spot.is-aula {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.school-gallery.is-heritage-gallery .school-spot-label {
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.school-gallery.is-heritage-gallery.is-heritage-active .school-spot:not(.is-aula) {
+  translate: 0 0;
+}
+
+.school-gallery.is-heritage-active .school-spot-label {
+  opacity: 1;
+  transition-delay: calc(1100ms + var(--heritage-order) * 50ms);
+}
+
+.school-gallery.is-heritage-gallery .school-spot.is-aula .school-spot-label {
+  opacity: 1;
+}
+
 .school-gallery-grid.is-corner {
   grid-template-rows: auto auto auto;
   grid-template-areas:

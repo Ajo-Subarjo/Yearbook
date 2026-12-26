@@ -1,18 +1,32 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
+import ExtraculiculerPage from "./pages/ExtraculiculerPage.jsx";
+import GuruPage from "./pages/GuruPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import YearbookPage from "./pages/YearbookPage.jsx";
 import { classNames } from "./data/archives.js";
 
+const basePath = import.meta.env.BASE_URL;
+
+function getRoutePath() {
+  const pathname = window.location.pathname;
+  return pathname.startsWith(basePath)
+    ? `/${pathname.slice(basePath.length)}`
+    : pathname;
+}
+
 function getInitialView() {
-  return /^\/yearbook(\/|$)/.test(window.location.pathname) ? "yearbook" : "home";
+  const routePath = getRoutePath();
+  if (/^\/yearbook(\/|$)/.test(routePath)) return "yearbook";
+  if (/^\/extraculiculer(\/|$)/.test(routePath)) return "extraculiculer";
+  if (/^\/guru(\/|$)/.test(routePath)) return "guru";
+  return "home";
 }
 
 export default function App() {
   const [view, setView] = useState(getInitialView);
   const [activeClass, setActiveClass] = useState(classNames[0]);
   const [previousClass, setPreviousClass] = useState(null);
-  const [isClassMenuOpen, setIsClassMenuOpen] = useState(false);
 
   const activeClassIndex = Math.max(0, classNames.indexOf(activeClass));
 
@@ -25,26 +39,32 @@ export default function App() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
+  useEffect(() => {
+    document.title =
+      view === "extraculiculer"
+        ? "EXVERTY 33 — Extraculiculer"
+        : view === "guru"
+          ? "EXVERTY 33 — Guru"
+        : "EXVERTY 33 — Yearbook";
+  }, [view]);
+
   function goHome() {
     setView("home");
-    setIsClassMenuOpen(false);
-    if (window.location.pathname !== "/") {
-      window.history.pushState(null, "", "/");
+    if (getRoutePath() !== "/") {
+      window.history.pushState(null, "", basePath);
     }
   }
 
   function switchToClass(nextClass) {
     if (view !== "yearbook") {
       setView("yearbook");
-      window.history.pushState(null, "", "/yearbook/1");
+      window.history.pushState(null, "", `${basePath}yearbook/1`);
     }
     if (nextClass === activeClass) {
-      setIsClassMenuOpen(false);
       return;
     }
     setPreviousClass(activeClass);
     setActiveClass(nextClass);
-    setIsClassMenuOpen(false);
   }
 
   function changeClass(direction) {
@@ -56,22 +76,25 @@ export default function App() {
   return (
     <>
       <Header
-        classNames={classNames}
-        activeClass={activeClass}
-        isMenuOpen={isClassMenuOpen}
-        onToggleMenu={() => setIsClassMenuOpen((open) => !open)}
-        onSelectClass={switchToClass}
         onGoHome={goHome}
+        extracurricularHref={`${basePath}extraculiculer/`}
+        guruHref={`${basePath}guru/`}
+        isExtracurricularPage={view === "extraculiculer"}
+        isGuruPage={view === "guru"}
       />
 
-      {view === "home" ? (
-        <HomePage onSelectClass={switchToClass} />
-      ) : (
+      {view === "yearbook" ? (
         <YearbookPage
           activeClass={activeClass}
           previousClass={previousClass}
           onChangeClass={changeClass}
         />
+      ) : view === "extraculiculer" ? (
+        <ExtraculiculerPage />
+      ) : view === "guru" ? (
+        <GuruPage />
+      ) : (
+        <HomePage onSelectClass={switchToClass} />
       )}
     </>
   );

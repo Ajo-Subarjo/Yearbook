@@ -7,6 +7,7 @@
   padding: 28px 12px 0;
   overflow-x: hidden;
   background: linear-gradient(180deg, var(--palette-2) 0%, var(--palette-1) 100%);
+  animation: home-page-enter 700ms ease-out both;
 }
 
 .hero-title {
@@ -21,6 +22,7 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
   user-select: none;
+  animation: hero-title-enter 800ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .hero-title-line {
@@ -72,6 +74,7 @@
   width: 56%;
   height: auto;
   pointer-events: none;
+  animation: hero-logo-float 5s ease-in-out 800ms infinite;
 }
 
 .Icon-Male {
@@ -84,6 +87,7 @@
   top: 30%;
   transform: rotate(34deg);
   pointer-events: none;
+  animation: hero-male-float 4.6s ease-in-out 1s infinite;
 }
 
 .Icon-Female {
@@ -95,4 +99,125 @@
   left: -3%;
   bottom: 35%;
   pointer-events: none;
+  animation: hero-female-float 5.4s ease-in-out 1.2s infinite;
+}
+
+@keyframes home-page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-title-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px) scale(1.015);
+  }
+}
+
+@keyframes hero-male-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(34deg);
+  }
+  50% {
+    transform: translate(4px, -11px) rotate(37deg);
+  }
+}
+
+@keyframes hero-female-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  50% {
+    transform: translate(-3px, 9px) rotate(-2deg);
+  }
+}
+
+.gallery-carousel,
+.school-gallery-title,
+.school-spot {
+  opacity: 0;
+  translate: var(--reveal-x, 0) var(--reveal-y, 26px);
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.2, 0.7, 0.25, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 55ms);
+}
+
+.gallery-carousel.is-visible,
+.school-gallery-title.is-visible,
+.school-spot.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.school-spot-frame {
+  transition:
+    box-shadow 220ms ease,
+    scale 650ms cubic-bezier(0.2, 0.7, 0.25, 1);
+  scale: 0.94;
+  transition-delay: calc(var(--reveal-order, 0) * 55ms);
+}
+
+.school-gallery.is-heritage-gallery .school-spot:not(.is-aula) .school-spot-frame {
+  scale: 0.72;
+  transition:
+    box-shadow 220ms ease,
+    scale 900ms cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  transition-delay: calc(var(--heritage-order, 0) * 50ms);
+}
+
+.school-spot.is-visible .school-spot-frame,
+.school-gallery.is-heritage-active .school-spot:not(.is-aula) .school-spot-frame,
+.school-gallery.is-heritage-gallery .school-spot.is-aula .school-spot-frame {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-carousel,
+  .school-gallery-title,
+  .school-spot {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .school-spot-frame {
+    scale: 1;
+    transition: none;
+  }
+
+  .school-gallery.is-heritage-gallery .school-spot-frame {
+    scale: 1;
+    transition: none;
+  }
+
+  .school-gallery.is-heritage-gallery .school-spot:not(.is-aula) {
+    translate: 0 0;
+    transition: none;
+  }
+
+  .school-gallery.is-heritage-gallery .school-spot-label {
+    opacity: 1;
+    transition: none;
+  }
 }

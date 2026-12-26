@@ -85,7 +85,12 @@ export function getPageNumbers(archive) {
 }
 
 export function getStartingPage(pageNumbers) {
-  const requestedPage = Number(window.location.pathname.match(/^\/yearbook\/(\d+)\/?$/)?.[1]);
+  const basePath = import.meta.env.BASE_URL;
+  const pathname = window.location.pathname;
+  const routePath = pathname.startsWith(basePath)
+    ? `/${pathname.slice(basePath.length)}`
+    : pathname;
+  const requestedPage = Number(routePath.match(/^\/yearbook\/(\d+)\/?$/)?.[1]);
   if (requestedPage >= 1 && requestedPage <= pageNumbers.length) {
     return requestedPage - 1;
   }

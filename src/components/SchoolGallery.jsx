@@ -90,7 +90,10 @@ export default function SchoolGallery({
         />
       </section>
 
-      <section className="school-gallery" aria-label="Gallery Heritage">
+      <section
+        className="school-gallery is-heritage-gallery"
+        aria-label="Gallery Heritage"
+      >
         <h2 className="school-gallery-title">GALLERY HERITAGE</h2>
         <SpotGrid
           spots={heritageSpots}

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import iconExverty from "../assets/LOGO.png";
 import iconMale from "../assets/male.png";
 import iconFemale from "../assets/female.png";
@@ -23,8 +24,70 @@ const TITLE_LINES = [
 ];
 
 export default function HomePage({ onSelectClass }) {
+  const homePageRef = useRef(null);
+
+  useEffect(() => {
+    const homePage = homePageRef.current;
+    if (!homePage) return undefined;
+
+    const revealItems = homePage.querySelectorAll(
+      ".gallery-carousel, .school-gallery-title, .school-gallery:not(.is-heritage-gallery) .school-spot",
+    );
+    const heritageGallery = homePage.querySelector(".is-heritage-gallery");
+
+    revealItems.forEach((item, index) => {
+      item.style.setProperty("--reveal-order", index % 6);
+    });
+
+    let previousScrollY = window.scrollY;
+
+    function revealVisibleItems() {
+      const currentScrollY = window.scrollY;
+      const isScrollingUp = currentScrollY < previousScrollY;
+      previousScrollY = currentScrollY;
+
+      revealItems.forEach((item) => {
+        const bounds = item.getBoundingClientRect();
+        if (bounds.top < window.innerHeight * 0.92 && bounds.bottom > 0) {
+          item.classList.add("is-visible");
+        } else {
+          item.classList.remove("is-visible");
+        }
+      });
+
+      if (!heritageGallery) return;
+      const bounds = heritageGallery.getBoundingClientRect();
+      const center = (bounds.top + bounds.bottom) / 2;
+      const viewportHeight = window.innerHeight;
+      const isActive = heritageGallery.classList.contains("is-heritage-active");
+
+      if (
+        !isActive &&
+        center >= viewportHeight * 0.25 &&
+        center <= viewportHeight * 0.85
+      ) {
+        heritageGallery.classList.add("is-heritage-active");
+      } else if (
+        isActive &&
+        isScrollingUp &&
+        center > viewportHeight * 0.82
+      ) {
+        heritageGallery.classList.remove("is-heritage-active");
+      }
+    }
+
+    revealVisibleItems();
+    window.addEventListener("scroll", revealVisibleItems, { passive: true });
+    window.addEventListener("resize", revealVisibleItems);
+
+    return () => {
+      window.removeEventListener("scroll", revealVisibleItems);
+      window.removeEventListener("resize", revealVisibleItems);
+    };
+  }, []);
+
   return (
-    <main className="home-page" aria-label="Home">
+    <main className="home-page" aria-label="Home" ref={homePageRef}>
       <h1 className="hero-title" aria-label="EXVERTY 33">
         {TITLE_LINES.map((line, lineIndex) => (
           <span

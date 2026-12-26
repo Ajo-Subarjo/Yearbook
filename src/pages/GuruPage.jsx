@@ -1,0 +1,82 @@
+import { useEffect, useRef } from "react";
+import { gurus } from "../data/guru.js";
+import filmRoll from "../assets/film_roll.webp";
+import filmRollStart from "../assets/film_roll_start.webp";
+import filmRollEnd from "../assets/film_roll_end.webp";
+import "../styles/guru.css";
+
+export default function GuruPage() {
+  const scrollRef = useRef(null);
+  const framesRef = useRef(null);
+  const stripRef = useRef(null);
+  const spacerRef = useRef(null);
+
+  useEffect(() => {
+    const scroller = scrollRef.current;
+    const frames = framesRef.current;
+    const strip = stripRef.current;
+    const spacer = spacerRef.current;
+    if (!scroller || !frames || !strip || !spacer) return;
+
+    let framesHeight = 0;
+
+    const updateTransform = () => {
+      const scrollTop = Math.max(0, Math.min(scroller.scrollTop, framesHeight));
+      const offset = scrollTop - framesHeight;
+      strip.style.transform = `translate3d(0, ${offset}px, 0)`;
+    };
+
+    const measure = () => {
+      framesHeight = frames.getBoundingClientRect().height;
+      spacer.style.height = `${framesHeight}px`;
+      updateTransform();
+    };
+
+    const ro = new ResizeObserver(measure);
+    ro.observe(frames);
+    measure();
+
+    scroller.addEventListener("scroll", updateTransform, { passive: true });
+    return () => {
+      ro.disconnect();
+      scroller.removeEventListener("scroll", updateTransform);
+    };
+  }, []);
+
+  return (
+    <main className="guru-page">
+      <section className="guru-film" ref={scrollRef} aria-label="Guru">
+        <div className="guru-film-stage">
+          {gurus.length > 0 ? (
+            <div className="guru-film-frame guru-film-start" aria-hidden="true">
+              <img src={filmRollStart} alt="" />
+              <div />
+            </div>
+          ) : null}
+          <div className="guru-film-strip" ref={stripRef}>
+            <div className="guru-film-frames" ref={framesRef}>
+              {gurus.map((guru) => (
+                <article className="guru-film-frame" key={guru.id}>
+                  <div className="guru-strip-frame">
+                    <img className="guru-film-art" src={filmRoll} alt="" />
+                    <div className="guru-photo">
+                      {guru.imageUrl ? <img src={guru.imageUrl} alt="" /> : null}
+                    </div>
+                  </div>
+                  <div className="guru-caption">{guru.text}</div>
+                </article>
+              ))}
+            </div>
+            {gurus.length > 0 ? (
+              <div className="guru-film-frame guru-film-end" aria-hidden="true">
+                <img src={filmRollEnd} alt="" />
+                <div />
+              </div>
+            ) : null}
+          </div>
+        </div>
+        <div className="guru-film-spacer" ref={spacerRef} aria-hidden="true" />
+      </section>
+    </main>
+  );
+}
