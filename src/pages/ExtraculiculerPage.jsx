@@ -25,14 +25,12 @@ export default function ExtraculiculerPage() {
               "--activity-row": row,
             }}
           >
-            <article className="activity-card">
-              <div
-                className="activity-photo"
-                role="img"
-                aria-label={`${name} photo placeholder`}
-              />
-              <h2>{name}</h2>
-            </article>
+            <div
+              className="activity-photo"
+              role="img"
+              aria-label={`${name} photo placeholder`}
+            />
+            <h2>{name}</h2>
             {direction && (
               <span
                 className={`activity-arrow is-${direction}`}

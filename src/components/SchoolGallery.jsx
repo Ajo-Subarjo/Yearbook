@@ -1,4 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import Lightbox from "./Lightbox.jsx";
+import aulaImage from "../../output/Home/Gallery_Heritage/aula.webp";
+import southWingImage from "../../output/Home/Gallery_Heritage/bagian_selatan.webp";
+import northWingImage from "../../output/Home/Gallery_Heritage/bagian_utara.webp";
+import osisRoomImage from "../../output/Home/Gallery_Heritage/ruang_osis.webp";
+import uksRoomImage from "../../output/Home/Gallery_Heritage/ruang_uks.webp";
+import gateImage from "../../output/Home/School_Corner/gerbang.webp";
+import canteenImage from "../../output/Home/School_Corner/kantin.webp";
+import corridorImage from "../../output/Home/School_Corner/koridor.webp";
+import fieldImage from "../../output/Home/School_Corner/lapang.webp";
+import biologyLabImage from "../../output/Home/School_Corner/lbio.webp";
+import computerLabImage from "../../output/Home/School_Corner/lkom.webp";
+import panoramaImage from "../../output/Home/School_Corner/panorama.webp";
+import teachersRoomImage from "../../output/Home/School_Corner/ruang_guru.webp";
+import journalismRoomImage from "../../output/Home/School_Corner/ruang_jurnalistik.webp";
 import "../styles/school-gallery.css";
 
 const WALI_KELAS_SPOTS = Array.from({ length: 12 }, (_, index) => ({
@@ -8,22 +23,43 @@ const WALI_KELAS_SPOTS = Array.from({ length: 12 }, (_, index) => ({
 }));
 
 const HERITAGE_SPOTS = [
-  { id: "selatan", label: "Bagian Selatan", area: "selatan", src: null },
-  { id: "kiri-ro", label: "Sayap Kiri RO", area: "kiri-ro", src: null },
-  { id: "aula", label: "Aula", area: "aula", src: null },
-  { id: "utara", label: "Bagian Utara", area: "utara", src: null },
-  { id: "kanan-uks", label: "Sayap Kanan UKS", area: "kanan-uks", src: null },
+  {
+    id: "selatan",
+    label: "Bagian Selatan",
+    area: "selatan",
+    src: southWingImage,
+  },
+  { id: "kiri-ro", label: "Sayap Kiri RO", area: "kiri-ro", src: osisRoomImage },
+  { id: "aula", label: "Aula", area: "aula", src: aulaImage },
+  { id: "utara", label: "Bagian Utara", area: "utara", src: northWingImage },
+  {
+    id: "kanan-uks",
+    label: "Sayap Kanan UKS",
+    area: "kanan-uks",
+    src: uksRoomImage,
+  },
 ];
 
 const CORNER_SPOTS = [
-  { id: "top-left", label: "Perpustakaan", area: "top-left", src: null },
-  { id: "wide", label: "Panorama", area: "wide", src: null },
-  { id: "jurnalistik", label: "R. Jurnalistik", area: "jurnalistik", src: null },
-  { id: "lapang", label: "Lapang", area: "lapang", src: null },
-  { id: "ruang-guru", label: "Ruang Guru", area: "ruang-guru", src: null },
-  { id: "l-bio", label: "L. Bio", area: "l-bio", src: null },
-  { id: "l-kom", label: "L. Kom", area: "l-kom", src: null },
-  { id: "koridor", label: "Koridor", area: "koridor", src: null },
+  { id: "top-left", label: "Gerbang", area: "top-left", src: gateImage },
+  { id: "wide", label: "Panorama", area: "wide", src: panoramaImage },
+  {
+    id: "jurnalistik",
+    label: "R. Jurnalistik",
+    area: "jurnalistik",
+    src: journalismRoomImage,
+  },
+  { id: "lapang", label: "Lapang", area: "lapang", src: fieldImage },
+  {
+    id: "ruang-guru",
+    label: "Ruang Guru",
+    area: "ruang-guru",
+    src: teachersRoomImage,
+  },
+  { id: "l-bio", label: "L. Bio", area: "l-bio", src: biologyLabImage },
+  { id: "l-kom", label: "L. Kom", area: "l-kom", src: computerLabImage },
+  { id: "koridor", label: "Koridor", area: "koridor", src: corridorImage },
+  { id: "kantin", label: "Kantin", area: "kantin", src: canteenImage },
 ];
 
 function SpotGrid({ spots, gridClass, onSelect }) {
@@ -62,17 +98,6 @@ export default function SchoolGallery({
 }) {
   const [selectedSpot, setSelectedSpot] = useState(null);
 
-  useEffect(() => {
-    if (!selectedSpot) return;
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") setSelectedSpot(null);
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedSpot]);
-
   return (
     <>
       <section className="school-gallery" aria-label="Wali Kelas">
@@ -102,7 +127,10 @@ export default function SchoolGallery({
         />
       </section>
 
-      <section className="school-gallery" aria-label="School Corner">
+      <section
+        className="school-gallery is-corner-gallery"
+        aria-label="School Corner"
+      >
         <h2 className="school-gallery-title">SCHOOL CORNER</h2>
         <SpotGrid
           spots={cornerSpots}
@@ -112,35 +140,13 @@ export default function SchoolGallery({
       </section>
 
       {selectedSpot && (
-        <div
-          className="school-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedSpot.label}
-          onClick={() => setSelectedSpot(null)}
-        >
-          <button
-            type="button"
-            className="school-lightbox-close"
-            aria-label="Close photo"
-            onClick={() => setSelectedSpot(null)}
-          >
-            ×
-          </button>
-          <div
-            className="school-lightbox-content"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="school-lightbox-frame">
-              {selectedSpot.src ? (
-                <img src={selectedSpot.src} alt={selectedSpot.label} />
-              ) : (
-                <div className="school-spot-placeholder" aria-hidden="true" />
-              )}
-            </div>
-            <p className="school-lightbox-label">{selectedSpot.label}</p>
-          </div>
-        </div>
+        <Lightbox
+          src={selectedSpot.src}
+          alt={selectedSpot.label}
+          label={selectedSpot.label}
+          closeLabel="Close photo"
+          onClose={() => setSelectedSpot(null)}
+        />
       )}
     </>
   );

@@ -84,61 +84,59 @@ export default function YearbookPage({
 
   return (
     <main className="yearbook">
-      <div className="class-window">
-        <div
-          className="class-track"
-          style={{ transform: `translateY(-${activeClassIndex * 100}%)` }}
-        >
-          {classEntries.map(({ className, classNumber, archive, pageNumbers }) => {
-            const currentIndex = pageIndices[className] ?? 0;
-            const isActiveClass = className === activeClass;
-            const shouldRenderImages = isActiveClass || className === previousClass;
-            const activeOffset = isActiveClass ? dragOffset : 0;
+      <div
+        className="class-track"
+        style={{ transform: `translateY(-${activeClassIndex * 100}%)` }}
+      >
+        {classEntries.map(({ className, classNumber, archive, pageNumbers }) => {
+          const currentIndex = pageIndices[className] ?? 0;
+          const isActiveClass = className === activeClass;
+          const shouldRenderImages = isActiveClass || className === previousClass;
+          const activeOffset = isActiveClass ? dragOffset : 0;
 
-            return (
-              <section
-                key={className}
-                className={`class-slide${isActiveClass ? " is-active" : ""}`}
-                aria-label={className}
-                aria-hidden={!isActiveClass}
-              >
-                <div className="class-slide-content">
-                  <PageFrame classNumber={classNumber} />
-                  <section
-                    className="page-window"
-                    aria-label={`${className} yearbook pages`}
-                    onPointerDown={(event) => handlePointerDown(event, className)}
-                    onPointerMove={(event) => handlePointerMove(event, className, pageNumbers.length)}
-                    onPointerUp={(event) => handlePointerUp(event, className)}
-                    onPointerCancel={resetDrag}
+          return (
+            <section
+              key={className}
+              className={`class-slide${isActiveClass ? " is-active" : ""}`}
+              aria-label={className}
+              aria-hidden={!isActiveClass}
+            >
+              <div className="class-slide-content">
+                <PageFrame classNumber={classNumber} />
+                <section
+                  className="page-window"
+                  aria-label={`${className} yearbook pages`}
+                  onPointerDown={(event) => handlePointerDown(event, className)}
+                  onPointerMove={(event) => handlePointerMove(event, className, pageNumbers.length)}
+                  onPointerUp={(event) => handlePointerUp(event, className)}
+                  onPointerCancel={resetDrag}
+                >
+                  <div
+                    className={`page-track${isActiveClass && isDragging ? " is-dragging" : ""}`}
+                    style={{
+                      transform: `translateX(calc(-${currentIndex * 100}% + ${activeOffset}px))`,
+                    }}
                   >
-                    <div
-                      className={`page-track${isActiveClass && isDragging ? " is-dragging" : ""}`}
-                      style={{
-                        transform: `translateX(calc(-${currentIndex * 100}% + ${activeOffset}px))`,
-                      }}
-                    >
-                      {pageNumbers.map((pageNumber, pageIndex) => (
-                        <PageSlide
-                          key={pageNumber}
-                          pageIndex={pageIndex}
-                          people={archive[pageNumber] ?? []}
-                          pageCount={pageNumbers.length}
-                          onChangePage={(direction) => changePage(className, direction)}
-                          activeClass={className}
-                          isActivePage={isActiveClass && pageIndex === currentIndex}
-                          shouldRenderImages={shouldRenderImages}
-                        />
-                      ))}
-                    </div>
-                  </section>
+                    {pageNumbers.map((pageNumber, pageIndex) => (
+                      <PageSlide
+                        key={pageNumber}
+                        pageIndex={pageIndex}
+                        people={archive[pageNumber] ?? []}
+                        pageCount={pageNumbers.length}
+                        onChangePage={(direction) => changePage(className, direction)}
+                        activeClass={className}
+                        isActivePage={isActiveClass && pageIndex === currentIndex}
+                        shouldRenderImages={shouldRenderImages}
+                      />
+                    ))}
+                  </div>
+                </section>
 
-                  <Footer />
-                </div>
-              </section>
-            );
-          })}
-        </div>
+                <Footer />
+              </div>
+            </section>
+          );
+        })}
       </div>
 
       <nav className="kelas-control" aria-label="Browse classes">

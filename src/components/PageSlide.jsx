@@ -16,17 +16,15 @@ function ArrowIcon({ direction = "prev" }) {
 function Portrait({ person, index, isEager }) {
   return (
     <article className="portrait-card">
-      <div className="portrait-frame">
-        {person.photoUrl && (
-          <img
-            src={person.photoUrl}
-            alt={person.name}
-            loading={isEager && index < 3 ? "eager" : "lazy"}
-            decoding="async"
-            draggable="false"
-          />
-        )}
-      </div>
+      {person.photoUrl && (
+        <img
+          src={person.photoUrl}
+          alt={person.name}
+          loading={isEager && index < 3 ? "eager" : "lazy"}
+          decoding="async"
+          draggable="false"
+        />
+      )}
       <div className="portrait-caption">
         <h2>{person.name}</h2>
         {person.location && <p>{person.location.replace(/^[_\s]+/, "")}</p>}

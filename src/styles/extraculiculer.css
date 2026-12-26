@@ -52,10 +52,6 @@
   transform: rotate(1.5deg);
 }
 
-.activity-card {
-  position: relative;
-}
-
 .activity-photo {
   aspect-ratio: 1.65;
   border: 1px solid rgb(242 242 242 / 38%);
@@ -65,7 +61,7 @@
   box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
 }
 
-.activity-card h2 {
+.activity-item h2 {
   margin: 10px 0 0;
   color: var(--palette-6);
   font-family: "Anton", Impact, sans-serif;

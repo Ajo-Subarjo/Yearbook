@@ -49,39 +49,35 @@ export default function GuruPage() {
   }, []);
 
   return (
-    <main className="guru-page">
-      <section className="guru-film" ref={scrollRef} aria-label="Guru">
-        <div className="guru-film-stage">
-          {gurus.length > 0 ? (
-            <div className="guru-film-frame guru-film-start" aria-hidden="true">
-              <img src={filmRollStart} alt="" />
-              <div />
-            </div>
-          ) : null}
-          <div className="guru-film-strip" ref={stripRef}>
-            <div className="guru-film-frames" ref={framesRef}>
-              {gurus.map((guru) => (
-                <article className="guru-film-frame" key={guru.id}>
-                  <div className="guru-strip-frame">
-                    <img className="guru-film-art" src={filmRoll} alt="" />
-                    <div className="guru-photo">
-                      {guru.imageUrl ? <img src={guru.imageUrl} alt="" /> : null}
-                    </div>
-                  </div>
-                  <div className="guru-caption">{guru.text}</div>
-                </article>
-              ))}
-            </div>
-            {gurus.length > 0 ? (
-              <div className="guru-film-frame guru-film-end" aria-hidden="true">
-                <img src={filmRollEnd} alt="" />
-                <div />
-              </div>
-            ) : null}
+    <main className="guru-page" ref={scrollRef} aria-label="Guru">
+      <div className="guru-film-stage">
+        {gurus.length > 0 && (
+          <div className="guru-film-frame guru-film-start" aria-hidden="true">
+            <img src={filmRollStart} alt="" />
           </div>
+        )}
+        <div className="guru-film-strip" ref={stripRef}>
+          <div ref={framesRef}>
+            {gurus.map((guru) => (
+              <article className="guru-film-frame" key={guru.id}>
+                <div className="guru-strip-frame">
+                  <img className="guru-film-art" src={filmRoll} alt="" />
+                  <div className="guru-photo">
+                    {guru.imageUrl && <img src={guru.imageUrl} alt="" />}
+                  </div>
+                </div>
+                <div className="guru-caption">{guru.text}</div>
+              </article>
+            ))}
+          </div>
+          {gurus.length > 0 && (
+            <div className="guru-film-frame guru-film-end" aria-hidden="true">
+              <img src={filmRollEnd} alt="" />
+            </div>
+          )}
         </div>
-        <div className="guru-film-spacer" ref={spacerRef} aria-hidden="true" />
-      </section>
+      </div>
+      <div className="guru-film-spacer" ref={spacerRef} aria-hidden="true" />
     </main>
   );
 }

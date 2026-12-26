@@ -1,16 +1,11 @@
 .guru-page {
-  height: calc(100svh - 56px);
-  overflow: hidden;
-  background: #a4a5a1;
-  color: #242523;
-}
-
-.guru-film {
   width: 100%;
-  height: 100%;
+  height: calc(100svh - 56px);
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
+  background: #a4a5a1;
+  color: #242523;
 }
 
 .guru-film-stage {
@@ -36,12 +31,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1.54fr) minmax(0, 1fr);
   align-items: stretch;
-  padding-left: 7%;
+  padding-left: 4%;
 }
 
 .guru-strip-frame {
   position: relative;
-  width: 100%;
+  width: 64%;
   aspect-ratio: 977 / 638;
   overflow: hidden;
 }
@@ -76,17 +71,13 @@
   position: relative;
   z-index: 1;
   display: block;
-  width: 143.4%;
+  width: 90%;
   max-width: none;
   height: auto;
-  margin-left: -20.4%;
+  margin-left: -12%;
   margin-top: -10%;
   margin-bottom: -15%;
   pointer-events: none;
-}
-
-.guru-film-start div {
-  grid-column: 2;
 }
 
 .guru-film-end {
@@ -96,12 +87,8 @@
 .guru-film-end img {
   grid-column: 1;
   display: block;
-  width: 100%;
+  width: 64%;
   height: auto;
-}
-
-.guru-film-end div {
-  grid-column: 2;
 }
 
 .guru-photo {
@@ -123,7 +110,6 @@
   align-items: center;
   min-width: 0;
   padding: clamp(12px, 3vw, 36px);
-  border-bottom: 1px solid #797a76;
   font-size: 15px;
   line-height: 1.65;
   white-space: pre-wrap;

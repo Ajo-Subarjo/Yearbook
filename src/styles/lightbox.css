@@ -1,0 +1,136 @@
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgb(20 20 20 / 82%);
+  animation: lightbox-fade 180ms ease;
+}
+
+.lightbox-frame {
+  width: fit-content;
+  max-width: 92vw;
+  max-height: 82svh;
+  overflow: hidden;
+  background: var(--palette-7);
+  border: 1px solid var(--palette-6);
+  animation: lightbox-zoom 220ms cubic-bezier(0.22, 0.68, 0, 1);
+}
+
+.lightbox-frame.has-label {
+  max-width: 86vw;
+  max-height: 76svh;
+  border-width: 5px;
+}
+
+.lightbox-frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(92vw - 2px);
+  max-height: calc(82svh - 2px);
+  object-fit: contain;
+}
+
+.lightbox-frame.has-label img {
+  max-width: calc(86vw - 10px);
+  max-height: calc(76svh - 10px);
+}
+
+.lightbox-placeholder {
+  width: min(86vw, 420px);
+  aspect-ratio: 3 / 4;
+  background: var(--palette-7);
+}
+
+.lightbox-label {
+  margin: 0;
+  color: var(--palette-7);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 41;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--palette-4);
+  border-radius: 50%;
+  background: var(--palette-1);
+  color: var(--palette-7);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .lightbox-frame.is-landscape {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    max-width: none;
+    max-height: none;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center;
+    animation-name: lightbox-zoom-rotated;
+  }
+
+  .lightbox-frame.is-landscape img {
+    max-width: calc(100svh - 50px);
+    max-height: calc(100vw - 50px);
+  }
+
+  .lightbox-frame.is-landscape.has-label img {
+    max-width: calc(100svh - 118px);
+    max-height: calc(100vw - 66px);
+  }
+
+  .lightbox-frame.is-landscape.has-label + .lightbox-label {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    text-align: center;
+  }
+}
+
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lightbox-zoom-rotated {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.84) rotate(90deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(90deg);
+  }
+}

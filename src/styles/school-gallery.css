@@ -106,11 +106,12 @@
 }
 
 .school-gallery-grid.is-corner {
-  grid-template-rows: auto auto auto;
+  grid-template-rows: auto auto auto auto;
   grid-template-areas:
     "top-left wide wide"
     "jurnalistik lapang ruang-guru"
-    "l-bio l-kom koridor";
+    "l-bio l-kom koridor"
+    "kantin . .";
 }
 
 .school-spot {
@@ -197,6 +198,11 @@
   transform: translate(3px, 3px) rotate(-2.5deg);
 }
 
+.school-spot.is-kantin {
+  grid-area: kantin;
+  transform: translate(-2px, 2px) rotate(2deg);
+}
+
 .school-spot-label {
   margin-bottom: 8px;
   color: var(--palette-6);
@@ -219,6 +225,12 @@
   border: 1px solid var(--palette-5);
   background: var(--palette-7);
   cursor: pointer;
+}
+
+.school-gallery.is-heritage-gallery .school-spot-frame,
+.school-gallery.is-corner-gallery .school-spot-frame {
+  border: 5px solid var(--palette-5);
+  border-radius: 0;
 }
 
 .school-spot.is-aula .school-spot-frame {
@@ -252,62 +264,4 @@
   width: 100%;
   height: 100%;
   background: var(--palette-7);
-}
-
-.school-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: rgb(20 20 20 / 82%);
-}
-
-.school-lightbox-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.school-lightbox-frame {
-  width: min(86vw, 420px);
-  max-height: 76svh;
-  aspect-ratio: 3 / 4;
-  border: 1px solid var(--palette-6);
-  background: var(--palette-7);
-  overflow: hidden;
-}
-
-.school-lightbox-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.school-lightbox-label {
-  margin: 0;
-  color: var(--palette-7);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-}
-
-.school-lightbox-close {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 41;
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border: 1px solid var(--palette-4);
-  border-radius: 50%;
-  background: var(--palette-1);
-  color: var(--palette-7);
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
 }
