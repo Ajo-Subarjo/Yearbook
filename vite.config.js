@@ -61,12 +61,6 @@ function yearbookRoutes() {
         fileName: "extraculiculer/index.html",
         source: entryPage.source,
       });
-
-      this.emitFile({
-        type: "asset",
-        fileName: "guru/index.html",
-        source: entryPage.source,
-      });
     },
   };
 }
