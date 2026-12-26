@@ -19,16 +19,21 @@ export default function GuruPage() {
     if (!scroller || !frames || !strip || !spacer) return;
 
     let framesHeight = 0;
+    let initialized = false;
 
     const updateTransform = () => {
       const scrollTop = Math.max(0, Math.min(scroller.scrollTop, framesHeight));
-      const offset = scrollTop - framesHeight;
+      const offset = -scrollTop;
       strip.style.transform = `translate3d(0, ${offset}px, 0)`;
     };
 
     const measure = () => {
       framesHeight = frames.getBoundingClientRect().height;
       spacer.style.height = `${framesHeight}px`;
+      if (!initialized && framesHeight > 0) {
+        initialized = true;
+        scroller.scrollTop = framesHeight;
+      }
       updateTransform();
     };
 
