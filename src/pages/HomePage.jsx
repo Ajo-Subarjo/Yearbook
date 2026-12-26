@@ -44,9 +44,8 @@ export default function HomePage({ onSelectClass }) {
         gsap.set(panel, { zIndex: index + 1 });
 
         // Last section (School Corner + Footer) does not need pinning
-        if (index === panels.length - 1) return;
-
-        const isHero = index === 0;
+        const nextPanel = panels[index + 1];
+        if (!nextPanel) return;
 
         ScrollTrigger.create({
           trigger: panel,
@@ -55,23 +54,11 @@ export default function HomePage({ onSelectClass }) {
             panel.offsetHeight > window.innerHeight - headerHeight
               ? "bottom bottom"
               : `top top+=${headerHeight}`,
-          end: () =>
-            `+=${Math.round(
-              Math.max(window.innerHeight, panel.offsetHeight) *
-                (isHero ? 1.15 : 1),
-            )}`,
+          endTrigger: nextPanel,
+          end: `top top+=${headerHeight}`,
           pin: true,
           pinSpacing: false,
-          anticipatePin: 1,
           invalidateOnRefresh: true,
-          ...(isHero && {
-            snap: {
-              snapTo: [0, 1],
-              duration: { min: 0.45, max: 0.8 },
-              delay: 0.1,
-              ease: "power2.inOut",
-            },
-          }),
         });
       });
     });
