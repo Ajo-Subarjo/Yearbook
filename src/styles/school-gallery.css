@@ -1,12 +1,28 @@
 .school-gallery {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 600px;
-  margin: 18px auto 36px;
-  padding-inline: 12px;
+  min-height: calc(100svh - 56px);
+  margin: 0;
+  padding: 32px 12px 48px;
+  overflow-x: clip;
+  background: linear-gradient(180deg, var(--palette-2) 0%, var(--palette-1) 100%);
+  box-shadow: 0 -10px 28px rgb(0 0 0 / 35%);
+}
+
+.school-gallery.is-wali-kelas-gallery {
+  padding-bottom: clamp(80px, 14svh, 128px);
+}
+
+.school-gallery.is-corner-gallery {
+  padding-bottom: 12px;
 }
 
 .school-gallery-title {
-  margin: 0 0 18px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 18px;
   color: var(--palette-7);
   font-family: "Anton", Impact, sans-serif;
   font-size: clamp(20px, 6vw, 30px);
@@ -17,10 +33,17 @@
 
 .school-gallery-grid {
   display: grid;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
   grid-template-columns: 1fr 1.12fr 1fr;
   gap: clamp(20px, 6vw, 34px) clamp(14px, 4.5vw, 26px);
   align-items: center;
   justify-items: center;
+}
+
+.school-gallery.is-corner-gallery .yearbook-footer {
+  margin-top: 32px;
 }
 
 .school-gallery-grid.is-wali-kelas {

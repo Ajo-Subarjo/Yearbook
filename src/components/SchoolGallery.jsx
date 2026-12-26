@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Footer from "./Footer.jsx";
 import Lightbox from "./Lightbox.jsx";
 import aulaImage from "../../output/Home/Gallery_Heritage/aula.webp";
 import southWingImage from "../../output/Home/Gallery_Heritage/bagian_selatan.webp";
@@ -100,7 +101,10 @@ export default function SchoolGallery({
 
   return (
     <>
-      <section className="school-gallery" aria-label="Wali Kelas">
+      <section
+        className="school-gallery is-wali-kelas-gallery"
+        aria-label="Wali Kelas"
+      >
         <h2 className="school-gallery-title">WALI KELAS</h2>
         <SpotGrid
           spots={waliKelasSpots}
@@ -137,6 +141,7 @@ export default function SchoolGallery({
           gridClass="is-corner"
           onSelect={setSelectedSpot}
         />
+        <Footer />
       </section>
 
       {selectedSpot && (

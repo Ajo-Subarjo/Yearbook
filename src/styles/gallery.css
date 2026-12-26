@@ -1,8 +1,8 @@
 .gallery-carousel {
   position: relative;
-  width: calc(100% + 24px);
+  width: 100%;
   height: clamp(180px, 46vw, 290px);
-  margin: 24px -12px 32px;
+  margin: 24px 0 32px;
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
