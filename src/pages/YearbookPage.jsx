@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import Footer from "../components/Footer.jsx";
 import PageFrame from "../components/PageFrame.jsx";
 import PageSlide from "../components/PageSlide.jsx";
 import arrowIcon from "../assets/arrow.svg";
@@ -132,7 +131,6 @@ export default function YearbookPage({
                   </div>
                 </section>
 
-                <Footer />
               </div>
             </section>
           );

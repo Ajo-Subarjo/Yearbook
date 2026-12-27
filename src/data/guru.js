@@ -12,6 +12,8 @@ const guruImageUrls = Object.fromEntries(
 
 export const gurus = guruEntries.map((entry, index) => ({
   id: entry.id ?? index,
+  heading: entry.heading ?? "",
+  names: Array.isArray(entry.names) ? entry.names : [],
   text: entry.text ?? "",
   imageUrl: guruImageUrls[entry.image?.split("/").at(-1)],
 }));

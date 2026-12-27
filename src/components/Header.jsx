@@ -4,8 +4,10 @@ export default function Header({
   onGoHome,
   extracurricularHref,
   guruHref,
+  sejarahHref,
   isExtracurricularPage,
   isGuruPage,
+  isSejarahPage,
 }) {
   return (
     <header className="headbar">
@@ -25,6 +27,13 @@ export default function Header({
         aria-current={isGuruPage ? "page" : undefined}
       >
         Guru
+      </a>
+      <a
+        className="headbar-link"
+        href={sejarahHref}
+        aria-current={isSejarahPage ? "page" : undefined}
+      >
+        Sejarah
       </a>
     </header>
   );

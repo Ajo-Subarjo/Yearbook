@@ -15,8 +15,8 @@
   width: clamp(210px, 60vw, 380px);
   aspect-ratio: 3 / 2;
   padding: 0;
-  border: 1px solid var(--palette-5);
-  border-radius: 14px;
+  border: 6px solid var(--palette-5);
+  border-radius: 4px;
   background: var(--palette-7);
   overflow: hidden;
   cursor: pointer;

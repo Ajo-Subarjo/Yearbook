@@ -1,14 +1,29 @@
 import "../styles/extraculiculer.css";
 
 const ACTIVITIES = [
-  "Archery Fair",
+  "Archery Four",
   "FBS",
   "Delta Music",
   "English Club",
   "Four Music",
   "Volleyball",
   "Futsal",
-  "Ijo",
+  "ICO",
+  "IRMA",
+  "IT Club",
+  "Jurnalistik",
+  "Karate",
+  "KIR",
+  "KSO",
+  "Marching Band",
+  "PRAMUKA",
+  "PASKIBRA",
+  "PMR",
+  "REKA PUSTAKA",
+  "SBS",
+  "SENTAKA",
+  "TAEKWONDO",
+  "TETRIS"
 ];
 
 export default function ExtraculiculerPage() {

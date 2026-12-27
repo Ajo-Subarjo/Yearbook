@@ -1,8 +1,294 @@
 [
-  { "image": "", "text": "" },
-  { "image": "", "text": "" },
-  { "image": "", "text": "" },
-  { "image": "", "text": "" },
-  { "image": "", "text": "" },
-  { "image": "", "text": "" }
+  {
+    "image": "",
+    "heading": "PARA PENDAMPING\nWAKIL KEPALA SEKOLAH",
+    "names": [
+      "Tasdikin, M.Pd",
+      "H. Dindin Mulyadin, S.Pd",
+      "H. Muh. Khoirulhadi, S.Pd., M.Pd.",
+      "Leni Sister, M.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "WAKIL KEPALA SEKOLAH\nBIDANG KURIKULUM",
+    "names": [
+      "Tri Haryani, M.Pd",
+      "Ermila Novitri, S.Pd",
+      "Depi Rahyuwinata, S.Pd",
+      "Dini Fitriani, S.Pd",
+      "Edi Ruslandi, SST",
+      "Tasdikin, M.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "WAKIL KEPALA SEKOLAH\nBIDANG KESISWAAN",
+    "names": [
+      "Abdul Latip, S.Pd",
+      "H. Dindin Mulyadin, S.Pd",
+      "Dhodie Mulya Riyadhie, S.Pd",
+      "Dwi Wisuda Rizqiawan, S.Pd",
+      "Cucu Sipa Fatimah, S.Si",
+      "HJ. Nunung Mariam, M.Pd",
+      "Rurikar Surviani H, S.Th. I"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "WAKIL KEPALA SEKOLAH\nBIDANG HUMAS",
+    "names": [
+      "Yusup Maulana Muhammad S.Pd",
+      "Yuni Afriyani Anisa, S.Pd",
+      "Leni Sister, M.Pd",
+      "Hani Rohilah, S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "WAKIL KEPALA SEKOLAH\nBIDANG SARANA",
+    "names": [
+      "Muhammad Abdul Faqih, S.Pd",
+      "Maya Kristiansyah, M.Pd",
+      "Ujang Usman, S.Pd",
+      "H. Muh. Khoirulhadi, S.Pd., M.Pd."
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nBAHASA INGGRIS",
+    "names": [
+      "H. Muh Khoirulhadi S.Pd., M. Pd.",
+      "Dwi Pratiwi, S.Pd. M. Hum",
+      "Rosta Andayani S.S",
+      "Maya Kristiansyah M.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nBAHASA INDONESIA",
+    "names": [
+      "Nunung Mariam, M.Pd",
+      "Rahayu Yulistia, S.Pd",
+      "Zahrah Fauziyah, S.Pd",
+      "Yulianti Dewi Ningrum, S.Pd",
+      "Feby Mulyaramadhiani Setiawan, S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nBAHASA SUNDA & JERMAN",
+    "names": [
+      "Sutri Aprilia Ningrat, S.Pd (Sunda)",
+      "Eli Nurlaeli, S.Pd (Jerman)"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nPJOK",
+    "names": [
+      "Yusup Maulana Muhammad S.Pd",
+      "Ujang Usman S.Pd",
+      "Alam Joang Hikayat S.Pd.Kor",
+      "Gilang Hergiwa Supena S.Pd.Kor"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nGEOGRAFI",
+    "names": [
+      "Leni Sister S.Pd",
+      "Ermila Novitri S.Pd",
+      "Hanifah Eka Wibowo S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nEKONOMI / EKO AKUN",
+    "names": [
+      "Drs. Ipang M.Si",
+      "Aprilda Krisna Wijayanti S.Pd",
+      "Hj. Cucu Sulastri S.Pd",
+      "Ina Herinawati S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nFISIKA",
+    "names": [
+      "Tri Haryani, M.Pd",
+      "Felix Irawan, S.Pd",
+      "Zahra Raudia Maulidia",
+      "Rani Fitriani, S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nKIMIA",
+    "names": [
+      "R. Ati Rochaminayati, M.Pd",
+      "Heda Nuur Jannah",
+      "Cucu Sipa Fatimah, S.Si",
+      "H. Dindin Mulyadin, S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nBIOLOGI",
+    "names": [
+      "Dra. Hj. Ane Nitra Halida",
+      "Yulis Susilawati, S.Hut",
+      "Drs. H. Wahyu Mulyana",
+      "Dwi Endah Pratiwi, S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nMATEMATIKA",
+    "names": [
+      "Drs. Agus Sutisna",
+      "Immawati, S.Pd",
+      "Asep Kusmayadi, S.Pd",
+      "Tasdikin, M.Pd",
+      "Erik Rikardo, S.Si",
+      "Dini Fitriani, S.Pd",
+      "Abdul Latip, S.Pd",
+      "Mutiara Kardiman, S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nBIMBINGAN KONSELING",
+    "names": [
+      "Asep Yudi, S.Pd",
+      "Dina Meta Eliza, S.Pd",
+      "Depi Rahyuwinata, S.Pd",
+      "Arzia Dwi Putri Anwar, S.Pd",
+      "Drs. Daday Suherman"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nPENDIDIKAN AGAMA ISLAM",
+    "names": [
+      "M. Qodarurrahman, S.Pd",
+      "Heni Susilawati, S.Pd",
+      "Rurikar Surviani H, S.Th. I",
+      "Evi Syarif Hidayat, M.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nTIK",
+    "names": [
+      "Antonius Joko Susanto, S.Kom",
+      "Yuni Afriyani Anisa, S.Pd",
+      "Muhammad Abdul Faqih, S.Pd",
+      "Dwi Wisuda Rizqiawan, S.Pd",
+      "Edi Ruslandi, SST"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nSOSIOLOGI",
+    "names": [
+      "Rizaky Radityo, S.Pd",
+      "Farhan Firdaus, S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nSENI BUDAYA",
+    "names": [
+      "Teguh Prayoga, S.Pd",
+      "Iwan Gunawan, S.Pd. MM"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nPKWU",
+    "names": [
+      "Aprilda Krisna Wijayanti S.Pd",
+      "Heru Haryadi, S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nSEJARAH",
+    "names": [
+      "Lely Hidayati, S.Pd, M.M.Pd.",
+      "Dhodie Mulya Riyadhie, S.Pd",
+      "Mochammad Alfan Farizi"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "GURU MATA PELAJARAN\nPPKN",
+    "names": [
+      "Desty Istanti, M.Pd",
+      "Resti Lestari, S.Pd",
+      "Hani Rohilah, S.Pd",
+      "Yani Handayani, S.Pd"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "STAFF SEKOLAH\nLABORATORIUM",
+    "names": [
+      "Desty Istanti, M.Pd",
+      "R. Ati Rochaminayati, M.Pd.",
+      "Winda Sani Lestari, S.Pd",
+      "M. Taufan Candra Putranto"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "STAFF SEKOLAH\nPERPUSTAKAAN",
+    "names": [
+      "Dwi Wisuda Rizqiawan, S.Pd",
+      "Ferdi Herdiansyah, S.M",
+      "H. Muh. Khoirulhadi, S.Pd., M.Pd.",
+      "Antonius Joko Susanto, S.Kom",
+      "Desty Istanti, M.Pd",
+      "Rifa Nurasyifa, S.I.Pust"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "STAFF SEKOLAH\nSECURITY TEAM",
+    "names": [
+      "Agung Setiawan",
+      "Aryansyah",
+      "Akbar Cahya Ramadhan"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "STAFF SEKOLAH\nTATA USAHA",
+    "names": [
+      "Damin, S.M",
+      "Mamat Surahmat",
+      "Andi Suiatma",
+      "Bunyamin",
+      "Ujang Ruhimat",
+      "Ferdi Herdiansyah, S.M",
+      "Winda Sani Lestari, S.Pd",
+      "Ratna Asih Yacinthiany, S.E.",
+      "Eris Sugriwa, S.T",
+      "Feri Dimyati Nandes, A.Md.Kom",
+      "Tedi Yusmiadi",
+      "Rifa Nurasyifa, S.I.Pust"
+    ]
+  },
+  {
+    "image": "",
+    "heading": "STAFF SEKOLAH\nSUPPORT STAFF",
+    "names": [
+      "Pak Epi",
+      "Pak Odih",
+      "Pak Gopur",
+      "Teh Putri",
+      "Teh Wiwi"
+    ]
+  }
 ]

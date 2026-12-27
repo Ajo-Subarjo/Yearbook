@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import ExtraculiculerPage from "./pages/ExtraculiculerPage.jsx";
 import GuruPage from "./pages/GuruPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
+import SejarahPage from "./pages/SejarahPage.jsx";
 import YearbookPage from "./pages/YearbookPage.jsx";
 import { classNames } from "./data/archives.js";
 
@@ -20,6 +22,7 @@ function getInitialView() {
   if (/^\/yearbook(\/|$)/.test(routePath)) return "yearbook";
   if (/^\/extraculiculer(\/|$)/.test(routePath)) return "extraculiculer";
   if (/^\/guru(\/|$)/.test(routePath)) return "guru";
+  if (/^\/sejarah(\/|$)/.test(routePath)) return "sejarah";
   return "home";
 }
 
@@ -45,6 +48,8 @@ export default function App() {
         ? "EXVERTY 33 — Extraculiculer"
         : view === "guru"
           ? "EXVERTY 33 — Guru"
+          : view === "sejarah"
+            ? "EXVERTY 33 — Sejarah"
         : "EXVERTY 33 — Yearbook";
   }, [view]);
 
@@ -79,8 +84,10 @@ export default function App() {
         onGoHome={goHome}
         extracurricularHref={`${basePath}extraculiculer/`}
         guruHref={`${basePath}guru/`}
+        sejarahHref={`${basePath}sejarah/`}
         isExtracurricularPage={view === "extraculiculer"}
         isGuruPage={view === "guru"}
+        isSejarahPage={view === "sejarah"}
       />
 
       {view === "yearbook" ? (
@@ -93,9 +100,12 @@ export default function App() {
         <ExtraculiculerPage />
       ) : view === "guru" ? (
         <GuruPage />
+      ) : view === "sejarah" ? (
+        <SejarahPage />
       ) : (
         <HomePage onSelectClass={switchToClass} />
       )}
+      <Footer />
     </>
   );
 }
