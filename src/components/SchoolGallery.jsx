@@ -90,57 +90,81 @@ function SpotGrid({ spots, gridClass, onSelect }) {
   );
 }
 
+export function WaliKelasGallery({
+  spots = WALI_KELAS_SPOTS,
+  onSelectClass,
+  onSelectSpot,
+}) {
+  return (
+    <section
+      className="school-gallery is-wali-kelas-gallery"
+      aria-label="Wali Kelas"
+    >
+      <h2 className="school-gallery-title">WALI KELAS</h2>
+      <SpotGrid
+        spots={spots}
+        gridClass="is-wali-kelas"
+        onSelect={(spot) => {
+          if (onSelectClass) {
+            onSelectClass(spot.label);
+          } else {
+            onSelectSpot?.(spot);
+          }
+        }}
+      />
+    </section>
+  );
+}
+
+export function HeritageGallery({ spots = HERITAGE_SPOTS, onSelectSpot }) {
+  return (
+    <section
+      className="school-gallery is-heritage-gallery"
+      aria-label="Gallery Heritage"
+    >
+      <h2 className="school-gallery-title">GALLERY HERITAGE</h2>
+      <SpotGrid spots={spots} gridClass="is-heritage" onSelect={onSelectSpot} />
+    </section>
+  );
+}
+
+export function CornerGallery({ spots = CORNER_SPOTS, onSelectSpot }) {
+  return (
+    <section
+      className="school-gallery is-corner-gallery"
+      aria-label="School Corner"
+    >
+      <h2 className="school-gallery-title">SCHOOL CORNER</h2>
+      <SpotGrid spots={spots} gridClass="is-corner" onSelect={onSelectSpot} />
+    </section>
+  );
+}
+
 export default function SchoolGallery({
   waliKelasSpots = WALI_KELAS_SPOTS,
   heritageSpots = HERITAGE_SPOTS,
   cornerSpots = CORNER_SPOTS,
   onSelectClass,
+  includeWaliKelas = true,
+  includeHeritage = true,
 }) {
   const [selectedSpot, setSelectedSpot] = useState(null);
 
   return (
     <>
-      <section
-        className="school-gallery is-wali-kelas-gallery"
-        aria-label="Wali Kelas"
-      >
-        <h2 className="school-gallery-title">WALI KELAS</h2>
-        <SpotGrid
+      {includeWaliKelas && (
+        <WaliKelasGallery
           spots={waliKelasSpots}
-          gridClass="is-wali-kelas"
-          onSelect={(spot) => {
-            if (onSelectClass) {
-              onSelectClass(spot.label);
-            } else {
-              setSelectedSpot(spot);
-            }
-          }}
+          onSelectClass={onSelectClass}
+          onSelectSpot={setSelectedSpot}
         />
-      </section>
+      )}
 
-      <section
-        className="school-gallery is-heritage-gallery"
-        aria-label="Gallery Heritage"
-      >
-        <h2 className="school-gallery-title">GALLERY HERITAGE</h2>
-        <SpotGrid
-          spots={heritageSpots}
-          gridClass="is-heritage"
-          onSelect={setSelectedSpot}
-        />
-      </section>
+      {includeHeritage && (
+        <HeritageGallery spots={heritageSpots} onSelectSpot={setSelectedSpot} />
+      )}
 
-      <section
-        className="school-gallery is-corner-gallery"
-        aria-label="School Corner"
-      >
-        <h2 className="school-gallery-title">SCHOOL CORNER</h2>
-        <SpotGrid
-          spots={cornerSpots}
-          gridClass="is-corner"
-          onSelect={setSelectedSpot}
-        />
-      </section>
+      <CornerGallery spots={cornerSpots} onSelectSpot={setSelectedSpot} />
 
       {selectedSpot && (
         <Lightbox

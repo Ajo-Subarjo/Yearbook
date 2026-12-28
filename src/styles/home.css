@@ -9,24 +9,139 @@
   animation: home-page-enter 700ms ease-out both;
 }
 
+/* ==========================================================================
+   Hero Layout
+   ========================================================================== */
+
+.hero-wali-panel {
+  position: relative;
+  width: 100%;
+}
+
 .home-hero {
+  --hero-carousel-height: clamp(160px, 40vw, 260px);
+
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  min-height: calc(100svh - 56px);
-  padding: 28px 0 36px;
-  overflow-x: clip;
+  /* Extend half a carousel below the initial fold so 50% shows on load and 100% on scroll */
+  height: calc(100svh - 56px + var(--hero-carousel-height) / 2);
+  padding-top: clamp(20px, 4.5svh, 52px);
+  padding-bottom: 0;
+  overflow: hidden;
   background: linear-gradient(180deg, var(--palette-2) 0%, var(--palette-1) 100%);
 }
 
+/* ==========================================================================
+   Backdrop Layers (Clouds, Buildings, Ground)
+   ========================================================================== */
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-layer.is-clouds {
+  z-index: 1;
+}
+
+.hero-layer.is-buildings {
+  z-index: 2;
+}
+
+.hero-layer.is-ground {
+  z-index: 3;
+}
+
+.hero-cloud,
+.hero-building {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+.hero-cloud.is-left {
+  top: 18%;
+  left: 4%;
+  width: min(clamp(160px, 31vw, 440px), 20svh);
+}
+
+.hero-cloud.is-right {
+  top: 26%;
+  right: 4%;
+  width: min(clamp(150px, 29vw, 400px), 18svh);
+  transform: scaleX(-1);
+}
+
+.hero-building {
+  bottom: calc(var(--hero-carousel-height) / 2 + 3%);
+  width: min(clamp(180px, 50vw, 620px), 42svh);
+  transform-origin: bottom center;
+}
+
+.hero-building.is-left {
+  left: -4vw;
+  transform: scaleX(-1) rotate(-2deg);
+}
+
+.hero-building.is-right {
+  right: -4vw;
+  transform: rotate(-2deg);
+}
+
+.hero-ground-fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(var(--hero-carousel-height) / 2 + clamp(44px, 6svh, 72px));
+  background: rgb(89, 89, 89);
+}
+
+.hero-ground-cloud-wrap {
+  position: absolute;
+  bottom: calc(var(--hero-carousel-height) / 2);
+  left: 50%;
+  width: max(100%, 100vw);
+  height: min(clamp(80px, 13vw, 190px), 18svh);
+  overflow: show;
+  transform: translateX(-50%);
+}
+
+.hero-cloud-bottom {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Keep the cloud silhouette below the wrapper's clipped top edge. */
+  transform: translateY(-15%) scaleX(-1);
+}
+
+/* ==========================================================================
+   Hero Title
+   ========================================================================== */
+
 .hero-title {
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0 0 12px;
-  padding-top: 30px;
+  width: 100%;
+  margin: 0;
   font-family: "Anton", Impact, sans-serif;
   font-weight: 400;
   line-height: 0.92;
@@ -41,13 +156,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.04em;
-  font-size: clamp(54px, 16vw, 118px);
+  font-size: clamp(46px, min(15vw, 11.5svh), 112px);
 }
 
 .hero-title-line.is-number {
   gap: 0.14em;
   margin-top: -0.06em;
-  font-size: clamp(50px, 14.5vw, 108px);
+  font-size: clamp(42px, min(13.5vw, 10svh), 102px);
 }
 
 .hero-letter {
@@ -66,52 +181,149 @@
     8px 9px 14px rgb(0 0 0 / 50%);
 }
 
-.Main-Icon {
+/* ==========================================================================
+   Hero Artwork (Non-overlapping 3-column grid: Female | Logo | Male)
+   ========================================================================== */
+
+.hero-artwork {
   position: relative;
+  z-index: 4;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(8px, 2.5vw, 40px);
+  width: min(94vw, 880px);
+  min-height: 0;
+  margin-top: clamp(8px, 2svh, 20px);
+  pointer-events: none;
+}
+
+.hero-artwork-slot {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 460px;
-  aspect-ratio: 16 / 11;
-  margin-inline: auto;
-  margin-bottom: 94px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
 }
 
-.Icon-Exverty {
-  position: relative;
-  z-index: 2;
+.hero-artwork-slot.is-female {
+  justify-content: flex-end;
+  padding-bottom: clamp(8px, 3svh, 28px);
+}
+
+.hero-artwork-slot.is-male {
+  justify-content: flex-start;
+  padding-top: clamp(8px, 3svh, 28px);
+}
+
+.hero-logo,
+.hero-character {
   display: block;
-  width: 56%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   pointer-events: none;
+}
+
+.hero-logo {
+  max-height: min(100%, 320px);
   animation: hero-logo-float 5s ease-in-out 800ms infinite;
 }
 
-.Icon-Male {
-  position: absolute;
-  z-index: 1;
-  display: block;
-  width: 45%;
-  height: auto;
-  right: 0%;
-  top: 30%;
-  transform: rotate(34deg);
-  pointer-events: none;
+.hero-character.is-female {
+  max-height: min(88%, 270px);
+  animation: hero-female-float 5.4s ease-in-out 1.2s infinite;
+}
+
+.hero-character.is-male {
+  max-height: min(88%, 270px);
   animation: hero-male-float 4.6s ease-in-out 1s infinite;
 }
 
-.Icon-Female {
-  position: absolute;
-  z-index: 1;
-  display: block;
-  width: 37%;
-  height: auto;
-  left: -3%;
-  bottom: 35%;
-  pointer-events: none;
-  animation: hero-female-float 5.4s ease-in-out 1.2s infinite;
+@media (max-width: 520px) {
+  .hero-artwork {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 6px;
+    width: 96vw;
+  }
+
+  .hero-artwork-slot.is-female {
+    padding-bottom: 12px;
+  }
+
+  .hero-artwork-slot.is-male {
+    padding-top: 12px;
+  }
 }
+
+/* ==========================================================================
+   Hero Carousel
+   ========================================================================== */
+
+.gallery-carousel {
+  position: relative;
+  z-index: 6;
+}
+
+.home-hero .gallery-carousel {
+  flex-shrink: 0;
+  height: var(--hero-carousel-height);
+  margin: clamp(8px, 1.5svh, 14px) 0 0;
+}
+
+/* ==========================================================================
+   Scroll Reveal Transitions
+   ========================================================================== */
+
+.gallery-carousel,
+.school-gallery-title,
+.school-spot {
+  opacity: 0;
+  translate: var(--reveal-x, 0) var(--reveal-y, 26px);
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.2, 0.7, 0.25, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 55ms);
+}
+
+.gallery-carousel.is-visible,
+.school-gallery-title.is-visible,
+.school-spot.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.school-spot-frame {
+  scale: 0.94;
+  transition:
+    box-shadow 220ms ease,
+    scale 650ms cubic-bezier(0.2, 0.7, 0.25, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 55ms);
+}
+
+.school-gallery.is-heritage-gallery .school-spot:not(.is-aula) .school-spot-frame {
+  scale: 0.72;
+  transition:
+    box-shadow 220ms ease,
+    scale 900ms cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  transition-delay: calc(var(--heritage-order, 0) * 50ms);
+}
+
+.school-spot.is-visible .school-spot-frame,
+.school-gallery.is-heritage-active .school-spot:not(.is-aula) .school-spot-frame,
+.school-gallery.is-heritage-gallery .school-spot.is-aula .school-spot-frame {
+  scale: 1;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
 
 @keyframes home-page-enter {
   from {
@@ -143,67 +355,38 @@
   }
 }
 
-@keyframes hero-male-float {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(34deg);
-  }
-  50% {
-    transform: translate(4px, -11px) rotate(37deg);
-  }
-}
-
 @keyframes hero-female-float {
   0%,
   100% {
-    transform: translate(0, 0) rotate(0);
+    transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translate(-3px, 9px) rotate(-2deg);
+    transform: translateY(8px) rotate(-2deg);
   }
 }
 
-.gallery-carousel,
-.school-gallery-title,
-.school-spot {
-  opacity: 0;
-  translate: var(--reveal-x, 0) var(--reveal-y, 26px);
-  transition:
-    opacity 650ms ease,
-    translate 650ms cubic-bezier(0.2, 0.7, 0.25, 1);
-  transition-delay: calc(var(--reveal-order, 0) * 55ms);
+@keyframes hero-male-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(15deg);
+  }
 }
 
-.gallery-carousel.is-visible,
-.school-gallery-title.is-visible,
-.school-spot.is-visible {
-  opacity: 1;
-  translate: 0 0;
-}
-
-.school-spot-frame {
-  transition:
-    box-shadow 220ms ease,
-    scale 650ms cubic-bezier(0.2, 0.7, 0.25, 1);
-  scale: 0.94;
-  transition-delay: calc(var(--reveal-order, 0) * 55ms);
-}
-
-.school-gallery.is-heritage-gallery .school-spot:not(.is-aula) .school-spot-frame {
-  scale: 0.72;
-  transition:
-    box-shadow 220ms ease,
-    scale 900ms cubic-bezier(0.68, -0.6, 0.32, 1.6);
-  transition-delay: calc(var(--heritage-order, 0) * 50ms);
-}
-
-.school-spot.is-visible .school-spot-frame,
-.school-gallery.is-heritage-active .school-spot:not(.is-aula) .school-spot-frame,
-.school-gallery.is-heritage-gallery .school-spot.is-aula .school-spot-frame {
-  scale: 1;
-}
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .home-page,
+  .hero-title,
+  .hero-logo,
+  .hero-character {
+    animation: none;
+  }
+
   .gallery-carousel,
   .school-gallery-title,
   .school-spot {
@@ -212,11 +395,7 @@
     transition: none;
   }
 
-  .school-spot-frame {
-    scale: 1;
-    transition: none;
-  }
-
+  .school-spot-frame,
   .school-gallery.is-heritage-gallery .school-spot-frame {
     scale: 1;
     transition: none;

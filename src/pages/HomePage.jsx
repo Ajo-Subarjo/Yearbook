@@ -1,61 +1,74 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import iconExverty from "../assets/LOGO.png";
 import iconMale from "../assets/male.png";
 import iconFemale from "../assets/female.png";
+import gedungImg from "../assets/gedung.webp";
+import cloudImg from "../assets/cloudsmall.webp";
+import cloudImgWide from "../assets/cloudwide.webp";
 import GalleryCarousel from "../components/GalleryCarousel.jsx";
-import SchoolGallery from "../components/SchoolGallery.jsx";
+import Lightbox from "../components/Lightbox.jsx";
+import SchoolGallery, { WaliKelasGallery } from "../components/SchoolGallery.jsx";
 import "../styles/home.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const HEADER_HEIGHT = 56;
+const REVEAL_SELECTOR =
+  ".gallery-carousel, .school-gallery-title, .school-gallery:not(.is-heritage-gallery) .school-spot";
+
 const TITLE_LINES = [
-  [
-    { char: "E", rotate: -3, y: 4 },
-    { char: "X", rotate: 2, y: 1 },
-    { char: "V", rotate: -2, y: -4 },
-    { char: "E", rotate: 2.5, y: 0 },
-    { char: "R", rotate: -2, y: -3 },
-    { char: "T", rotate: 2, y: 2 },
-    { char: "Y", rotate: -3, y: 4 },
-  ],
-  [
-    { char: "3", rotate: 3, y: 2 },
-    { char: "3", rotate: -3, y: -2 },
-  ],
+  {
+    id: "word",
+    letters: [
+      { char: "E", rotate: -3, y: 4 },
+      { char: "X", rotate: 2, y: 1 },
+      { char: "V", rotate: -2, y: -4 },
+      { char: "E", rotate: 2.5, y: 0 },
+      { char: "R", rotate: -2, y: -3 },
+      { char: "T", rotate: 2, y: 2 },
+      { char: "Y", rotate: -3, y: 4 },
+    ],
+  },
+  {
+    id: "number",
+    isNumber: true,
+    letters: [
+      { char: "3", rotate: 3, y: 2 },
+      { char: "3", rotate: -3, y: -2 },
+    ],
+  },
 ];
 
-export default function HomePage({ onSelectClass }) {
-  const homePageRef = useRef(null);
-
+function usePinnedPanels(containerRef) {
   useEffect(() => {
-    const homePage = homePageRef.current;
-    if (!homePage) return undefined;
+    const container = containerRef.current;
+    if (!container) return undefined;
 
-    const scrollPanels = gsap.matchMedia();
-    scrollPanels.add("(prefers-reduced-motion: no-preference)", () => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
       const panels = Array.from(
-        homePage.querySelectorAll(".home-hero, .school-gallery"),
+        container.querySelectorAll(
+          ".hero-wali-panel, .school-gallery:not(.is-wali-kelas-gallery)",
+        ),
       );
-      const headerHeight = 56;
 
       panels.forEach((panel, index) => {
         gsap.set(panel, { zIndex: index + 1 });
 
-        // Last section (School Corner + Footer) does not need pinning
-        const nextPanel = panels[index + 1];
-        if (!nextPanel) return;
+        const nextSection = panels[index + 1] ?? container.nextElementSibling;
+        if (!nextSection) return;
 
         ScrollTrigger.create({
           trigger: panel,
           // Tall sections pin only after the bottom is reached so nothing gets cut off
           start: () =>
-            panel.offsetHeight > window.innerHeight - headerHeight
+            panel.offsetHeight > window.innerHeight - HEADER_HEIGHT
               ? "bottom bottom"
-              : `top top+=${headerHeight}`,
-          endTrigger: nextPanel,
-          end: `top top+=${headerHeight}`,
+              : `top top+=${HEADER_HEIGHT}`,
+          endTrigger: nextSection,
+          end: `top top+=${HEADER_HEIGHT}`,
           pin: true,
           pinSpacing: false,
           invalidateOnRefresh: true,
@@ -66,10 +79,20 @@ export default function HomePage({ onSelectClass }) {
     const handleLoad = () => ScrollTrigger.refresh();
     window.addEventListener("load", handleLoad);
 
-    const revealItems = homePage.querySelectorAll(
-      ".gallery-carousel, .school-gallery-title, .school-gallery:not(.is-heritage-gallery) .school-spot",
-    );
-    const heritageGallery = homePage.querySelector(".is-heritage-gallery");
+    return () => {
+      window.removeEventListener("load", handleLoad);
+      media.revert();
+    };
+  }, [containerRef]);
+}
+
+function useScrollReveal(containerRef) {
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return undefined;
+
+    const revealItems = container.querySelectorAll(REVEAL_SELECTOR);
+    const heritageGallery = container.querySelector(".is-heritage-gallery");
 
     revealItems.forEach((item, index) => {
       item.style.setProperty("--reveal-order", index % 6);
@@ -77,88 +100,164 @@ export default function HomePage({ onSelectClass }) {
 
     let previousScrollY = window.scrollY;
 
-    function revealVisibleItems() {
+    function updateRevealState() {
       const currentScrollY = window.scrollY;
       const isScrollingUp = currentScrollY < previousScrollY;
       previousScrollY = currentScrollY;
 
+      const viewportHeight = window.innerHeight;
+
       revealItems.forEach((item) => {
         const bounds = item.getBoundingClientRect();
-        if (bounds.top < window.innerHeight * 0.92 && bounds.bottom > 0) {
-          item.classList.add("is-visible");
-        } else {
-          item.classList.remove("is-visible");
-        }
+        const isInView = bounds.top < viewportHeight * 0.92 && bounds.bottom > 0;
+        item.classList.toggle("is-visible", isInView);
       });
 
       if (!heritageGallery) return;
       const bounds = heritageGallery.getBoundingClientRect();
       const center = (bounds.top + bounds.bottom) / 2;
-      const viewportHeight = window.innerHeight;
       const isActive = heritageGallery.classList.contains("is-heritage-active");
 
-      if (
-        !isActive &&
-        center >= viewportHeight * 0.25 &&
-        center <= viewportHeight * 0.85
-      ) {
+      if (!isActive && center >= viewportHeight * 0.25 && center <= viewportHeight * 0.85) {
         heritageGallery.classList.add("is-heritage-active");
-      } else if (
-        isActive &&
-        isScrollingUp &&
-        center > viewportHeight * 0.82
-      ) {
+      } else if (isActive && isScrollingUp && center > viewportHeight * 0.82) {
         heritageGallery.classList.remove("is-heritage-active");
       }
     }
 
-    revealVisibleItems();
-    window.addEventListener("scroll", revealVisibleItems, { passive: true });
-    window.addEventListener("resize", revealVisibleItems);
+    updateRevealState();
+    window.addEventListener("scroll", updateRevealState, { passive: true });
+    window.addEventListener("resize", updateRevealState);
 
     return () => {
-      window.removeEventListener("load", handleLoad);
-      window.removeEventListener("scroll", revealVisibleItems);
-      window.removeEventListener("resize", revealVisibleItems);
-      scrollPanels.revert();
+      window.removeEventListener("scroll", updateRevealState);
+      window.removeEventListener("resize", updateRevealState);
     };
-  }, []);
+  }, [containerRef]);
+}
+
+function HeroBackdrop() {
+  return (
+    <div className="hero-backdrop" aria-hidden="true">
+      <div className="hero-layer is-clouds">
+        <img className="hero-cloud is-left" src={cloudImg} alt="" draggable="false" />
+        <img className="hero-cloud is-right" src={cloudImg} alt="" draggable="false" />
+      </div>
+
+      <div className="hero-layer is-buildings">
+        <img className="hero-building is-left" src={gedungImg} alt="" draggable="false" />
+        <img className="hero-building is-right" src={gedungImg} alt="" draggable="false" />
+      </div>
+
+      <div className="hero-layer is-ground">
+        <div className="hero-ground-fill">
+          <div className="hero-ground-cloud-wrap">
+            <img
+              className="hero-cloud-bottom"
+              src={cloudImgWide}
+              alt=""
+              draggable="false"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HeroTitle() {
+  return (
+    <h1 className="hero-title" aria-label="EXVERTY 33">
+      {TITLE_LINES.map((line) => (
+        <span
+          key={line.id}
+          className={`hero-title-line${line.isNumber ? " is-number" : ""}`}
+          aria-hidden="true"
+        >
+          {line.letters.map((letter, index) => (
+            <span
+              key={`${line.id}-${index}`}
+              className="hero-letter"
+              style={{
+                transform: `translateY(${letter.y}px) rotate(${letter.rotate}deg)`,
+              }}
+            >
+              {letter.char}
+            </span>
+          ))}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+function HeroArtwork() {
+  return (
+    <div className="hero-artwork">
+      <div className="hero-artwork-slot is-female">
+        <img
+          className="hero-character is-female"
+          src={iconFemale}
+          alt=""
+          draggable="false"
+        />
+      </div>
+
+      <div className="hero-artwork-slot is-logo">
+        <img
+          className="hero-logo"
+          src={iconExverty}
+          alt="Exverty 33 logo"
+          draggable="false"
+        />
+      </div>
+
+      <div className="hero-artwork-slot is-male">
+        <img
+          className="hero-character is-male"
+          src={iconMale}
+          alt=""
+          draggable="false"
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function HomePage({ onSelectClass }) {
+  const homePageRef = useRef(null);
+  const [selectedSpot, setSelectedSpot] = useState(null);
+
+  usePinnedPanels(homePageRef);
+  useScrollReveal(homePageRef);
 
   return (
     <main className="home-page" aria-label="Home" ref={homePageRef}>
-      <section className="home-hero" aria-label="EXVERTY 33">
-        <h1 className="hero-title" aria-label="EXVERTY 33">
-          {TITLE_LINES.map((line, lineIndex) => (
-            <span
-              key={lineIndex}
-              className={`hero-title-line${lineIndex === 1 ? " is-number" : ""}`}
-              aria-hidden="true"
-            >
-              {line.map((letter, index) => (
-                <span
-                  key={index}
-                  className="hero-letter"
-                  style={{
-                    transform: `translateY(${letter.y}px) rotate(${letter.rotate}deg)`,
-                  }}
-                >
-                  {letter.char}
-                </span>
-              ))}
-            </span>
-          ))}
-        </h1>
+      <div className="hero-wali-panel">
+        <section className="home-hero" aria-label="EXVERTY 33">
+          <HeroBackdrop />
+          <HeroTitle />
+          <HeroArtwork />
+          <GalleryCarousel />
+        </section>
 
-        <div className="Main-Icon">
-          <img className="Icon-Female" src={iconFemale} alt="" />
-          <img className="Icon-Exverty" src={iconExverty} alt="Exverty 33 logo" />
-          <img className="Icon-Male" src={iconMale} alt="" />
-        </div>
+        <WaliKelasGallery
+          onSelectClass={onSelectClass}
+          onSelectSpot={setSelectedSpot}
+        />
+      </div>
 
-        <GalleryCarousel />
-      </section>
+      <SchoolGallery onSelectClass={onSelectClass} includeWaliKelas={false} />
 
-      <SchoolGallery onSelectClass={onSelectClass} />
+      {selectedSpot && (
+        <Lightbox
+          src={selectedSpot.src}
+          alt={selectedSpot.label}
+          label={selectedSpot.label}
+          closeLabel="Close photo"
+          onClose={() => setSelectedSpot(null)}
+        />
+      )}
     </main>
   );
 }

@@ -7,8 +7,8 @@
   margin: 0;
   padding: 32px 12px 48px;
   overflow-x: clip;
-  background: linear-gradient(180deg, var(--palette-2) 0%, var(--palette-1) 100%);
-  box-shadow: 0 -10px 28px rgb(0 0 0 / 35%);
+  background: linear-gradient(180deg, #595959 0%, var(--palette-1) 100%);
+
 }
 
 .school-gallery.is-wali-kelas-gallery {
