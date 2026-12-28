@@ -1,3 +1,4 @@
+import logo from "../assets/LOGO.png";
 import "../styles/header.css";
 
 export default function Header({
@@ -16,6 +17,7 @@ export default function Header({
   return (
     <header className="headbar">
       <button className="headbar-title" type="button" onClick={onGoHome}>
+        <img src={logo} alt="" />
         YEARBOOK
       </button>
       <a

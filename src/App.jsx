@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import logo from "./assets/LOGO.png";
 import Footer from "./components/Footer.jsx";
 import FilmGrain from "./components/FilmGrain.jsx";
 import Header from "./components/Header.jsx";
@@ -48,6 +49,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    let favicon = document.querySelector('link[rel="icon"]');
+    if (!favicon) {
+      favicon = document.createElement("link");
+      favicon.rel = "icon";
+      document.head.append(favicon);
+    }
+    favicon.href = logo;
+
     document.title =
       view === "extraculiculer"
         ? "EXVERTY 33 — Extraculiculer"
