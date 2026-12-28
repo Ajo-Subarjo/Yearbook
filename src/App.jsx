@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import BackgroundMusic from "./components/BackgroundMusic.jsx";
 import Footer from "./components/Footer.jsx";
+import FilmGrain from "./components/FilmGrain.jsx";
 import Header from "./components/Header.jsx";
 import ExtraculiculerPage from "./pages/ExtraculiculerPage.jsx";
 import GuruPage from "./pages/GuruPage.jsx";
@@ -105,7 +107,9 @@ export default function App() {
       ) : (
         <HomePage onSelectClass={switchToClass} />
       )}
-      <Footer />
+      {(view === "home" || view === "sejarah") && <FilmGrain />}
+      {view !== "yearbook" && <Footer />}
+      <BackgroundMusic />
     </>
   );
 }

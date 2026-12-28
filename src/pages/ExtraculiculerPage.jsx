@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import "../styles/extraculiculer.css";
 
 const ACTIVITIES = [
@@ -27,8 +28,31 @@ const ACTIVITIES = [
 ];
 
 export default function ExtraculiculerPage() {
+  const pageRef = useRef(null);
+
+  useEffect(() => {
+    const items = pageRef.current?.querySelectorAll(".activity-item");
+    if (!items) return undefined;
+
+    items.forEach((item, index) => {
+      item.style.setProperty("--reveal-order", index % 8);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <main className="extraculiculer-page">
+    <main className="extraculiculer-page" ref={pageRef}>
       <h1>Extraculiculer</h1>
       <ol className="activity-grid">
         {ACTIVITIES.map((name, index) => (

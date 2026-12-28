@@ -47,12 +47,25 @@
 }
 
 .school-gallery-grid.is-wali-kelas {
+  max-width: 1200px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 4.5vw, 26px) clamp(10px, 3vw, 18px);
 }
 
 .school-gallery-grid.is-wali-kelas .school-spot {
   width: 100%;
+}
+
+@media (min-width: 700px) {
+  .school-gallery-grid.is-wali-kelas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .school-gallery-grid.is-wali-kelas {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 .school-gallery-grid.is-heritage {

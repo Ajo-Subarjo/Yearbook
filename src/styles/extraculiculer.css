@@ -27,6 +27,17 @@
 
 .activity-item {
   min-width: 0;
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.2, 0.7, 0.25, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 55ms);
+}
+
+.activity-item.is-visible {
+  opacity: 1;
+  translate: 0 0;
 }
 
 .activity-photo {
@@ -63,5 +74,13 @@
   .activity-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 28px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-item {
+    opacity: 1;
+    translate: none;
+    transition: none;
   }
 }

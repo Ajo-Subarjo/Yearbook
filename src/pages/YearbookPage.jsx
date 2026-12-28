@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import Footer from "../components/Footer.jsx";
 import PageFrame from "../components/PageFrame.jsx";
 import PageSlide from "../components/PageSlide.jsx";
 import arrowIcon from "../assets/arrow.svg";
@@ -87,7 +88,7 @@ export default function YearbookPage({
         className="class-track"
         style={{ transform: `translateY(-${activeClassIndex * 100}%)` }}
       >
-        {classEntries.map(({ className, classNumber, archive, pageNumbers }) => {
+        {classEntries.map(({ className, archive, pageNumbers }) => {
           const currentIndex = pageIndices[className] ?? 0;
           const isActiveClass = className === activeClass;
           const shouldRenderImages = isActiveClass || className === previousClass;
@@ -101,7 +102,6 @@ export default function YearbookPage({
               aria-hidden={!isActiveClass}
             >
               <div className="class-slide-content">
-                <PageFrame classNumber={classNumber} />
                 <section
                   className="page-window"
                   aria-label={`${className} yearbook pages`}
@@ -131,11 +131,14 @@ export default function YearbookPage({
                   </div>
                 </section>
 
+                <Footer />
               </div>
             </section>
           );
         })}
       </div>
+
+      <PageFrame classNumber={classEntries[activeClassIndex]?.classNumber ?? 1} />
 
       <nav className="kelas-control" aria-label="Browse classes">
         <button
