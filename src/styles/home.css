@@ -114,7 +114,7 @@
 .hero-ground-cloud-wrap {
   position: absolute;
   bottom: calc(var(--hero-carousel-height) / 2);
-  left: 50%;
+  left: 45%;
   width: max(100%, 100vw);
   height: min(clamp(80px, 13vw, 190px), 18svh);
   overflow: show;
@@ -212,7 +212,7 @@
   top: 44%;
   left: 50%;
   z-index: 2;
-  width: 50%;
+  width: clamp(40%, 55vw, 80%);
   transform: translate(-50%, -50%);
   animation: hero-logo-float 5s ease-in-out 800ms infinite;
 }
@@ -222,7 +222,7 @@
   left: -1%;
   z-index: 3;
   width: 37%;
-  transform: rotate(-12deg);
+  transform: rotate(18deg);
   animation: hero-female-float 5.4s ease-in-out 1.2s infinite;
 }
 
@@ -231,9 +231,10 @@
   bottom: 18%;
   z-index: 3;
   width: 45%;
-  transform: rotate(22deg);
+  transform: rotate(34deg);
   animation: hero-male-float 4.6s ease-in-out 1s infinite;
 }
+
 
 @media (max-width: 600px) and (max-aspect-ratio: 4 / 5) {
   .hero-artwork {
@@ -250,6 +251,42 @@
   }
 }
 
+@media (min-width: 601px) and (orientation: landscape) {
+  .hero-artwork {
+    width: min(78vw, 760px, 66svh);
+  }
+
+  .hero-character.is-female {
+    top: -12%;
+    left: -32%;
+  }
+
+  .hero-character.is-male {
+    bottom: -7%;
+    right: -34%;
+  }
+
+  .home-hero .gallery-carousel {
+    margin-top: clamp(18px, 2.5svh, 28px);
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .home-hero {
+    --hero-carousel-height: clamp(280px, 30vw, 400px);
+    --hero-carousel-buffer: clamp(72px, 8svh, 100px);
+    height: calc(
+      100svh - 56px + var(--hero-carousel-height) / 2 + var(--hero-carousel-buffer)
+    );
+    padding-bottom: var(--hero-carousel-buffer);
+  }
+
+  .home-hero .gallery-card {
+    width: clamp(340px, 42vw, 560px);
+  }
+
+}
+
 /* ==========================================================================
    Hero Carousel
    ========================================================================== */
@@ -263,6 +300,13 @@
   flex-shrink: 0;
   height: var(--hero-carousel-height);
   margin: clamp(8px, 1.5svh, 14px) 0 0;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .home-hero .gallery-carousel {
+    margin-top: clamp(32px, 4svh, 44px);
+    overflow: visible;
+  }
 }
 
 /* ==========================================================================
