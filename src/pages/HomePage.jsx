@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const HEADER_HEIGHT = 56;
 const REVEAL_SELECTOR =
-  ".gallery-carousel, .school-gallery-title, .school-gallery:not(.is-heritage-gallery) .school-spot";
+  ".school-gallery-title, .school-gallery:not(.is-heritage-gallery) .school-spot";
 
 const TITLE_LINES = [
   {
@@ -194,32 +194,24 @@ function HeroTitle() {
 function HeroArtwork() {
   return (
     <div className="hero-artwork">
-      <div className="hero-artwork-slot is-female">
-        <img
-          className="hero-character is-female"
-          src={iconFemale}
-          alt=""
-          draggable="false"
-        />
-      </div>
-
-      <div className="hero-artwork-slot is-logo">
-        <img
-          className="hero-logo"
-          src={iconExverty}
-          alt="Exverty 33 logo"
-          draggable="false"
-        />
-      </div>
-
-      <div className="hero-artwork-slot is-male">
-        <img
-          className="hero-character is-male"
-          src={iconMale}
-          alt=""
-          draggable="false"
-        />
-      </div>
+      <img
+        className="hero-character is-female"
+        src={iconFemale}
+        alt=""
+        draggable="false"
+      />
+      <img
+        className="hero-logo"
+        src={iconExverty}
+        alt="Exverty 33 logo"
+        draggable="false"
+      />
+      <img
+        className="hero-character is-male"
+        src={iconMale}
+        alt=""
+        draggable="false"
+      />
     </div>
   );
 }

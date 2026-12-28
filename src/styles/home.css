@@ -74,15 +74,15 @@
 }
 
 .hero-cloud.is-left {
-  top: 18%;
+  top: 17%;
   left: 4%;
-  width: min(clamp(160px, 31vw, 440px), 20svh);
+  width: min(clamp(160px, 31vw, 440px), 60svh);
 }
 
 .hero-cloud.is-right {
-  top: 26%;
-  right: 4%;
-  width: min(clamp(150px, 29vw, 400px), 18svh);
+  top: 6%;
+  right: clamp(2%, 5vw, 15%);
+  width: min(clamp(150px, 29vw, 400px), 58svh);
   transform: scaleX(-1);
 }
 
@@ -182,83 +182,71 @@
 }
 
 /* ==========================================================================
-   Hero Artwork (Non-overlapping 3-column grid: Female | Logo | Male)
+   Hero Artwork (Diagonal stage: Female upper-left, Logo center, Male lower-right)
    ========================================================================== */
 
 .hero-artwork {
   position: relative;
   z-index: 4;
   flex: 1 1 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  justify-items: center;
-  gap: clamp(8px, 2.5vw, 40px);
-  width: min(94vw, 880px);
-  min-height: 0;
-  margin-top: clamp(8px, 2svh, 20px);
-  pointer-events: none;
-}
-
-.hero-artwork-slot {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
+  width: min(100vw, 560px, 56svh);
+  aspect-ratio: 10 / 9;
   min-height: 0;
-}
-
-.hero-artwork-slot.is-female {
-  justify-content: flex-end;
-  padding-bottom: clamp(8px, 3svh, 28px);
-}
-
-.hero-artwork-slot.is-male {
-  justify-content: flex-start;
-  padding-top: clamp(8px, 3svh, 28px);
+  margin: clamp(-12px, -1svh, 4px) auto 0;
+  pointer-events: none;
 }
 
 .hero-logo,
 .hero-character {
+  position: absolute;
   display: block;
-  width: auto;
   height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
   pointer-events: none;
+  user-select: none;
 }
 
 .hero-logo {
-  max-height: min(100%, 320px);
+  top: 44%;
+  left: 50%;
+  z-index: 2;
+  width: 50%;
+  transform: translate(-50%, -50%);
   animation: hero-logo-float 5s ease-in-out 800ms infinite;
 }
 
 .hero-character.is-female {
-  max-height: min(88%, 270px);
+  top: 8%;
+  left: -1%;
+  z-index: 3;
+  width: 37%;
+  transform: rotate(-12deg);
   animation: hero-female-float 5.4s ease-in-out 1.2s infinite;
 }
 
 .hero-character.is-male {
-  max-height: min(88%, 270px);
+  right: -1%;
+  bottom: 18%;
+  z-index: 3;
+  width: 45%;
+  transform: rotate(22deg);
   animation: hero-male-float 4.6s ease-in-out 1s infinite;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) and (max-aspect-ratio: 4 / 5) {
   .hero-artwork {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 6px;
-    width: 96vw;
+    width: min(100vw, 480px);
+    margin-top: 2svh;
   }
 
-  .hero-artwork-slot.is-female {
-    padding-bottom: 12px;
+  .hero-building {
+    bottom: calc(var(--hero-carousel-height) / 2 + 3% + 3svh);
   }
 
-  .hero-artwork-slot.is-male {
-    padding-top: 12px;
+  .hero-ground-cloud-wrap {
+    bottom: calc(var(--hero-carousel-height) / 2 + 3svh);
   }
 }
 
@@ -281,7 +269,6 @@
    Scroll Reveal Transitions
    ========================================================================== */
 
-.gallery-carousel,
 .school-gallery-title,
 .school-spot {
   opacity: 0;
@@ -292,7 +279,6 @@
   transition-delay: calc(var(--reveal-order, 0) * 55ms);
 }
 
-.gallery-carousel.is-visible,
 .school-gallery-title.is-visible,
 .school-spot.is-visible {
   opacity: 1;
@@ -348,30 +334,30 @@
 @keyframes hero-logo-float {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translate(-50%, -50%);
   }
   50% {
-    transform: translateY(-9px) scale(1.015);
+    transform: translate(-50%, calc(-50% - 9px)) scale(1.015);
   }
 }
 
 @keyframes hero-female-float {
   0%,
   100% {
-    transform: translateY(0) rotate(0deg);
+    transform: translateY(0) rotate(18deg);
   }
   50% {
-    transform: translateY(8px) rotate(-2deg);
+    transform: translateY(20px) rotate(23deg);
   }
 }
 
 @keyframes hero-male-float {
   0%,
   100% {
-    transform: translateY(0) rotate(12deg);
+    transform: translateY(0) rotate(34deg);
   }
   50% {
-    transform: translateY(-8px) rotate(15deg);
+    transform: translateY(-24px) rotate(28deg);
   }
 }
 
@@ -387,7 +373,6 @@
     animation: none;
   }
 
-  .gallery-carousel,
   .school-gallery-title,
   .school-spot {
     opacity: 1;
