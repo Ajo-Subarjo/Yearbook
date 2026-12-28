@@ -24,26 +24,16 @@ export default function FilmGrain() {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return undefined;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const smallScreen = window.matchMedia("(max-width: 600px)");
     const mediaElements = Array.from(document.querySelectorAll(MEDIA_SELECTOR)).filter(
       (media) => !media.closest(".school-gallery.is-heritage-gallery"),
     );
     let imageData;
-    let intervalId;
     let grainScale = GRAIN_SCALE;
+    let renderFrame = 0;
 
-    function drawGrain() {
+    function renderGrain() {
       if (!imageData) return;
-
-      const pixels = imageData.data;
-      for (let index = 0; index < pixels.length; index += 4) {
-        const shade = Math.random() < 0.5 ? 0 : 255;
-        pixels[index] = shade;
-        pixels[index + 1] = shade;
-        pixels[index + 2] = shade;
-        pixels[index + 3] = GRAIN_ALPHA_MIN + Math.floor(Math.random() * GRAIN_ALPHA_RANGE);
-      }
 
       context.putImageData(imageData, 0, 0);
       mediaElements.forEach((media) => {
@@ -62,33 +52,35 @@ export default function FilmGrain() {
       canvas.width = Math.max(1, Math.ceil(window.innerWidth * grainScale));
       canvas.height = Math.max(1, Math.ceil(window.innerHeight * grainScale));
       imageData = context.createImageData(canvas.width, canvas.height);
-      drawGrain();
-    }
-
-    function updateAnimation() {
-      window.clearInterval(intervalId);
-      if (!reducedMotion.matches && !document.hidden) {
-        intervalId = window.setInterval(drawGrain, smallScreen.matches ? 220 : 42);
+      const pixels = imageData.data;
+      for (let index = 0; index < pixels.length; index += 4) {
+        const shade = Math.random() < 0.5 ? 0 : 255;
+        pixels[index] = shade;
+        pixels[index + 1] = shade;
+        pixels[index + 2] = shade;
+        pixels[index + 3] = GRAIN_ALPHA_MIN + Math.floor(Math.random() * GRAIN_ALPHA_RANGE);
       }
+      renderGrain();
     }
 
     function handleScreenSizeChange() {
       resizeCanvas();
-      updateAnimation();
     }
 
     resizeCanvas();
-    updateAnimation();
-    window.addEventListener("resize", resizeCanvas);
-    document.addEventListener("visibilitychange", updateAnimation);
-    reducedMotion.addEventListener("change", updateAnimation);
+    const scheduleRender = () => {
+      cancelAnimationFrame(renderFrame);
+      renderFrame = requestAnimationFrame(renderGrain);
+    };
+
+    window.addEventListener("resize", handleScreenSizeChange);
+    window.addEventListener("scroll", scheduleRender, { passive: true });
     smallScreen.addEventListener("change", handleScreenSizeChange);
 
     return () => {
-      window.clearInterval(intervalId);
-      window.removeEventListener("resize", resizeCanvas);
-      document.removeEventListener("visibilitychange", updateAnimation);
-      reducedMotion.removeEventListener("change", updateAnimation);
+      cancelAnimationFrame(renderFrame);
+      window.removeEventListener("resize", handleScreenSizeChange);
+      window.removeEventListener("scroll", scheduleRender);
       smallScreen.removeEventListener("change", handleScreenSizeChange);
     };
   }, [isEnabled]);
