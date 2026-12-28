@@ -82,6 +82,7 @@
   top: 17%;
   left: 4%;
   width: min(clamp(160px, 31vw, 440px), 60svh);
+  opacity: 60%;
 }
 
 .hero-cloud.is-right {
@@ -89,6 +90,7 @@
   right: clamp(2%, 5vw, 15%);
   width: min(clamp(150px, 29vw, 400px), 58svh);
   transform: scaleX(-1);
+  opacity: 60%;
 }
 
 .hero-building {
@@ -138,16 +140,22 @@
   left: 50%;
   width: max(100%, 100vw);
   height: min(clamp(80px, 13vw, 190px), 18svh);
-  overflow: show;
+  overflow: visible;
   transform: translateX(-50%);
 }
 
 .hero-cloud-bottom {
+  position: absolute;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
-  /* Keep the cloud silhouette below the wrapper's clipped top edge. */
-  transform: translateY(-15%) scaleX(-1);
+  /* Keep both cloud silhouettes at the exact same wrapper position. */
+  transform: translateY(-18%) scaleX(-1);
+}
+
+.hero-cloud-bottom.is-back {
+  z-index: -2;
 }
 
 /* ==========================================================================

@@ -8,6 +8,7 @@ import gedungImg from "../assets/gedung.webp";
 import gedungCloudImg from "../assets/gedung-cloud.webp";
 import cloudImg from "../assets/cloudsmall.webp";
 import cloudImgWide from "../assets/cloudwide.webp";
+import cloudImgWideBack from "../assets/back-cloudwide.webp";
 import GalleryCarousel from "../components/GalleryCarousel.jsx";
 import Lightbox from "../components/Lightbox.jsx";
 import SchoolGallery, { WaliKelasGallery } from "../components/SchoolGallery.jsx";
@@ -111,15 +112,19 @@ function useHeroParallax(containerRef) {
           ease: "none",
         }, 0)
         .to(hero.querySelector(".hero-layer.is-buildings"), {
-          yPercent: 18,
+          yPercent: 80,
           ease: "none",
         }, 0)
         .to(hero.querySelector(".hero-layer.is-building-clouds"), {
           yPercent: 12,
           ease: "none",
         }, 0)
-        .to(hero.querySelector(".hero-cloud-bottom"), {
+        .to(hero.querySelector(".hero-cloud-bottom:not(.is-back)"), {
           yPercent: -40,
+          ease: "none",
+        }, 0)
+        .to(hero.querySelector(".hero-cloud-bottom.is-back"), {
+          yPercent: -20,
           ease: "none",
         }, 0)
         .to(hero.querySelector(".hero-artwork"), {
@@ -203,6 +208,12 @@ function HeroBackdrop() {
       <div className="hero-layer is-ground">
         <div className="hero-ground-fill">
           <div className="hero-ground-cloud-wrap">
+            <img
+              className="hero-cloud-bottom is-back"
+              src={cloudImgWideBack}
+              alt=""
+              draggable="false"
+            />
             <img
               className="hero-cloud-bottom"
               src={cloudImgWide}
