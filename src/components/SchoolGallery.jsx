@@ -101,7 +101,6 @@ export function WaliKelasGallery({
       className="school-gallery is-wali-kelas-gallery"
       aria-label="Wali Kelas"
     >
-      <HomeMarquee className="is-wali-marquee" />
       <h2 className="school-gallery-title">WALI KELAS</h2>
       <SpotGrid
         spots={spots}
@@ -137,7 +136,6 @@ export function CornerGallery({ spots = CORNER_SPOTS, onSelectSpot }) {
       className="school-gallery is-corner-gallery"
       aria-label="School Corner"
     >
-      <HomeMarquee className="is-corner-marquee" />
       <h2 className="school-gallery-title">SCHOOL CORNER</h2>
       <SpotGrid spots={spots} gridClass="is-corner" onSelect={onSelectSpot} />
     </section>

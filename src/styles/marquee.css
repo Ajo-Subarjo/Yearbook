@@ -10,22 +10,10 @@
   color: var(--marquee-text, var(--palette-7));
 }
 
-.home-marquee.is-wali-marquee {
+.home-marquee.is-heritage-marquee {
   --marquee-bg: var(--palette-5);
   --marquee-text: var(--palette-1);
   --marquee-border: var(--palette-1);
-}
-
-.home-marquee.is-heritage-marquee {
-  --marquee-bg: var(--palette-1);
-  --marquee-text: var(--palette-7);
-  --marquee-border: var(--palette-7);
-}
-
-.home-marquee.is-corner-marquee {
-  --marquee-bg: var(--palette-6);
-  --marquee-text: var(--palette-1);
-  --marquee-border: var(--palette-5);
 }
 
 .home-marquee-track {
