@@ -1,0 +1,107 @@
+.celebration-page {
+  min-height: calc(100svh - 56px);
+  padding: clamp(42px, 7vw, 84px) max(16px, calc((100% - 1440px) / 2)) 96px;
+  background: #4a4a4a;
+}
+
+.celebration-heading {
+  max-width: 1440px;
+  margin: 0 auto clamp(32px, 5vw, 64px);
+}
+
+.celebration-heading h1 {
+  margin: 0;
+  color: var(--palette-7);
+  font-size: clamp(42px, 9vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+}
+
+.celebration-heading p {
+  margin: 16px 0 0;
+  color: var(--palette-5);
+  font-size: clamp(16px, 2.2vw, 24px);
+  line-height: 1.7;
+}
+
+.celebration-grid {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-auto-rows: clamp(72px, 10vw, 132px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 18px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.celebration-photo {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #f7f5ef;
+  cursor: var(--cursor-hand);
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.celebration-photo-square {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+
+.celebration-photo-landscape,
+.celebration-photo-wide {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.celebration-photo-portrait {
+  grid-column: span 1;
+  grid-row: span 3;
+}
+
+.celebration-photo-large {
+  grid-column: span 2;
+  grid-row: span 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .celebration-photo:hover {
+    z-index: 2;
+    transform: scale(1.035) rotate(-1deg);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 24%);
+  }
+}
+
+.celebration-lightbox .lightbox-placeholder {
+  width: min(78vw, 620px);
+  aspect-ratio: 1;
+  background: #f7f5ef;
+}
+
+.celebration-lightbox-landscape .lightbox-placeholder,
+.celebration-lightbox-wide .lightbox-placeholder,
+.celebration-lightbox-large .lightbox-placeholder {
+  aspect-ratio: 4 / 3;
+}
+
+.celebration-lightbox-portrait .lightbox-placeholder {
+  aspect-ratio: 3 / 4;
+}
+
+@media (min-width: 560px) {
+  .celebration-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .celebration-grid {
+    grid-auto-rows: clamp(80px, 8vw, 120px);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

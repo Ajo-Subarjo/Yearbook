@@ -35,6 +35,7 @@
   transition-delay: calc(var(--reveal-order, 0) * 55ms);
 }
 
+
 .activity-item.is-visible {
   opacity: 1;
   translate: 0 0;
@@ -44,7 +45,20 @@
   aspect-ratio: 16 / 10;
   border: 1px solid rgb(242 242 242 / 28%);
   background: rgb(20 20 20 / 22%);
-}                   
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .activity-photo {
+    scale: 1;
+    rotate: 0deg;
+    transition: scale 220ms ease, rotate 220ms ease;
+  }
+
+  .activity-item:hover .activity-photo {
+    scale: 1.04;
+    rotate: 1deg;
+  }
+}
 
 .activity-item h2 {
   display: flex;

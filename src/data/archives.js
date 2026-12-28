@@ -43,6 +43,7 @@ function buildArchives() {
         name: person.name,
         location: person.location,
         instagram: person.instagram,
+        quote: person.quote,
         photoUrl: resolvePhotoUrl(className, person.order),
       }));
     }

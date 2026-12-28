@@ -266,7 +266,20 @@
 }
 
 .portrait-card {
+  display: block;
   min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: var(--cursor-hand);
+}
+
+.portrait-card:focus-visible {
+  outline: 2px solid var(--palette-7);
+  outline-offset: 4px;
 }
 
 .portrait-card img {

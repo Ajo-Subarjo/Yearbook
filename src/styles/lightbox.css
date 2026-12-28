@@ -55,6 +55,46 @@
   letter-spacing: 0.06em;
 }
 
+.lightbox-person-details {
+  width: min(86vw, 560px);
+  max-height: 18svh;
+  overflow-y: auto;
+  color: var(--palette-6);
+  text-align: center;
+}
+
+.lightbox-person-details blockquote {
+  margin: 0 0 10px;
+  font-size: clamp(13px, 3.6vw, 17px);
+  line-height: 1.45;
+}
+
+.lightbox-instagram-button {
+  padding: 6px 12px;
+  border: 1px solid var(--palette-4);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--palette-7);
+  font: inherit;
+  font-size: 12px;
+  cursor: var(--cursor-hand);
+}
+
+.lightbox-instagram-button:hover {
+  border-color: var(--palette-6);
+  background: rgb(242 242 242 / 8%);
+}
+
+.person-lightbox .lightbox-frame {
+  max-height: 58svh;
+  border: 0;
+  background: transparent;
+}
+
+.person-lightbox .lightbox-frame img {
+  max-height: 58svh;
+}
+
 .lightbox-close {
   position: fixed;
   top: 16px;

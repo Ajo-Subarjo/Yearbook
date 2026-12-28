@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import "../styles/lightbox.css";
 
 export default function Lightbox({
   src,
   alt,
   label,
+  quote,
+  instagram,
   closeLabel = "Close photo",
   className = "",
   onClose,
@@ -28,13 +31,19 @@ export default function Lightbox({
     label ? " has-label" : ""
   }`;
 
-  return (
+  return createPortal(
     <div
       className={`lightbox${className ? ` ${className}` : ""}`}
       role="dialog"
       aria-modal="true"
       aria-label={label || alt}
-      onClick={onClose}
+      onPointerDown={(event) => event.stopPropagation()}
+      onPointerMove={(event) => event.stopPropagation()}
+      onPointerUp={(event) => event.stopPropagation()}
+      onPointerCancel={(event) => event.stopPropagation()}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
       <button
         type="button"
@@ -65,6 +74,32 @@ export default function Lightbox({
           {label}
         </p>
       )}
-    </div>
+
+      {(quote || instagram) && (
+        <div
+          className="lightbox-person-details"
+          onClick={(event) => event.stopPropagation()}
+        >
+          {quote && <blockquote>{quote}</blockquote>}
+          {instagram && (
+            <button
+              type="button"
+              className="lightbox-instagram-button"
+              onClick={() => {
+                const username = instagram.replace(/^@/, "");
+                window.open(
+                  `https://www.instagram.com/${encodeURIComponent(username)}/`,
+                  "_blank",
+                  "noopener,noreferrer",
+                );
+              }}
+            >
+              Instagram · {instagram}
+            </button>
+          )}
+        </div>
+      )}
+    </div>,
+    document.body,
   );
 }

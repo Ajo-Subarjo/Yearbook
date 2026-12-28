@@ -26,7 +26,9 @@ export default function FilmGrain() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const smallScreen = window.matchMedia("(max-width: 600px)");
-    const mediaElements = Array.from(document.querySelectorAll(MEDIA_SELECTOR));
+    const mediaElements = Array.from(document.querySelectorAll(MEDIA_SELECTOR)).filter(
+      (media) => !media.closest(".school-gallery.is-heritage-gallery"),
+    );
     let imageData;
     let intervalId;
     let grainScale = GRAIN_SCALE;

@@ -65,6 +65,7 @@ export default function GuruPage() {
         {gurus.length > 0 && (
           <div className="guru-film-frame guru-film-start" aria-hidden="true">
             <img src={filmRollStart} alt="" />
+            <span className="guru-start-photo-placeholder" />
           </div>
         )}
         <div className="guru-film-strip" ref={stripRef}>
@@ -79,7 +80,11 @@ export default function GuruPage() {
                     onClick={() => setActiveGuru(guru)}
                     aria-label={`Zoom ${guru.heading.replace(/\n/g, " ") || "photo"}`}
                   >
-                    {guru.imageUrl && <img src={guru.imageUrl} alt="" />}
+                    {guru.imageUrl ? (
+                      <img src={guru.imageUrl} alt="" />
+                    ) : (
+                      <span className="guru-photo-placeholder" aria-hidden="true" />
+                    )}
                   </button>
                 </div>
                 <div className="guru-caption-slot">

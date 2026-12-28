@@ -6,6 +6,8 @@ import ExtraculiculerPage from "./pages/ExtraculiculerPage.jsx";
 import GuruPage from "./pages/GuruPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import SejarahPage from "./pages/SejarahPage.jsx";
+import DovertyPage from "./pages/DovertyPage.jsx";
+import CelebrationPage from "./pages/CelebrationPage.jsx";
 import YearbookPage from "./pages/YearbookPage.jsx";
 import { classNames } from "./data/archives.js";
 
@@ -24,6 +26,8 @@ function getInitialView() {
   if (/^\/extraculiculer(\/|$)/.test(routePath)) return "extraculiculer";
   if (/^\/guru(\/|$)/.test(routePath)) return "guru";
   if (/^\/sejarah(\/|$)/.test(routePath)) return "sejarah";
+  if (/^\/doverty(\/|$)/.test(routePath)) return "doverty";
+  if (/^\/celebration(\/|$)/.test(routePath)) return "celebration";
   return "home";
 }
 
@@ -51,6 +55,10 @@ export default function App() {
           ? "EXVERTY 33 — Guru"
           : view === "sejarah"
             ? "EXVERTY 33 — Sejarah"
+            : view === "doverty"
+              ? "EXVERTY 33 — Doverty"
+              : view === "celebration"
+                ? "EXVERTY 33 — Celebration"
         : "EXVERTY 33 — Yearbook";
   }, [view]);
 
@@ -86,9 +94,13 @@ export default function App() {
         extracurricularHref={`${basePath}extraculiculer/`}
         guruHref={`${basePath}guru/`}
         sejarahHref={`${basePath}sejarah/`}
+        dovertyHref={`${basePath}doverty/`}
+        celebrationHref={`${basePath}celebration/`}
         isExtracurricularPage={view === "extraculiculer"}
         isGuruPage={view === "guru"}
         isSejarahPage={view === "sejarah"}
+        isDovertyPage={view === "doverty"}
+        isCelebrationPage={view === "celebration"}
       />
 
       {view === "yearbook" ? (
@@ -103,6 +115,10 @@ export default function App() {
         <GuruPage />
       ) : view === "sejarah" ? (
         <SejarahPage />
+      ) : view === "doverty" ? (
+        <DovertyPage />
+      ) : view === "celebration" ? (
+        <CelebrationPage />
       ) : (
         <HomePage onSelectClass={switchToClass} />
       )}

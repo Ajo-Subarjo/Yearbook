@@ -81,6 +81,19 @@
   pointer-events: none;
 }
 
+.guru-start-photo-placeholder {
+  grid-area: 1 / 2;
+  align-self: center;
+  justify-self: start;
+  width: min(82%, 320px);
+  aspect-ratio: 16 / 9;
+  margin: 6% 0 0 16%;
+  border: clamp(5px, 1vw, 10px) solid var(--palette-7);
+  background: var(--palette-7);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
+  transform: rotate(2deg);
+}
+
 .guru-film-end {
   margin-bottom: 0;
 }
@@ -108,6 +121,15 @@
   height: 100%;
   object-fit: cover;
   transition: transform 180ms ease;
+}
+
+.guru-photo-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 5px solid #f2f2f2;
+  background: #d9d9d9;
+  box-shadow: inset 0 0 0 1px #bdbdbd;
 }
 
 .guru-photo:hover img {

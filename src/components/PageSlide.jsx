@@ -1,6 +1,8 @@
 import tornPaper from "../assets/torn-paper-clip.svg";
 import arrowIcon from "../assets/arrow.svg";
+import { useState } from "react";
 import { getCoverUrl } from "../data/archives.js";
+import Lightbox from "./Lightbox.jsx";
 
 function ArrowIcon({ direction = "prev" }) {
   return (
@@ -13,9 +15,14 @@ function ArrowIcon({ direction = "prev" }) {
   );
 }
 
-function Portrait({ person, index, isEager }) {
+function Portrait({ person, index, isEager, onSelect }) {
   return (
-    <article className="portrait-card">
+    <button
+      className="portrait-card"
+      type="button"
+      aria-label={`View ${person.name}'s yearbook card`}
+      onClick={() => onSelect(person)}
+    >
       {person.photoUrl && (
         <img
           src={person.photoUrl}
@@ -30,7 +37,7 @@ function Portrait({ person, index, isEager }) {
         {person.location && <p>{person.location.replace(/^[_\s]+/, "")}</p>}
         {person.instagram && <p>{person.instagram}</p>}
       </div>
-    </article>
+    </button>
   );
 }
 
@@ -43,6 +50,7 @@ export default function PageSlide({
   isActivePage,
   shouldRenderImages,
 }) {
+  const [selectedPerson, setSelectedPerson] = useState(null);
   const coverUrl = shouldRenderImages ? getCoverUrl(activeClass, pageIndex + 1) : undefined;
 
   return (
@@ -94,9 +102,23 @@ export default function PageSlide({
               person={person}
               index={index}
               isEager={isActivePage}
+              onSelect={setSelectedPerson}
             />
           ))}
       </section>
+
+      {selectedPerson && (
+        <Lightbox
+          src={selectedPerson.photoUrl}
+          alt={selectedPerson.name}
+          label={selectedPerson.name}
+          quote={selectedPerson.quote}
+          instagram={selectedPerson.instagram}
+          closeLabel="Close yearbook card"
+          className="person-lightbox"
+          onClose={() => setSelectedPerson(null)}
+        />
+      )}
     </section>
   );
 }

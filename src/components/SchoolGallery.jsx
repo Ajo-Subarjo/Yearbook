@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Lightbox from "./Lightbox.jsx";
+import HomeMarquee from "./HomeMarquee.jsx";
 import aulaImage from "../../output/Home/Gallery_Heritage/aula.webp";
 import southWingImage from "../../output/Home/Gallery_Heritage/bagian_selatan.webp";
 import northWingImage from "../../output/Home/Gallery_Heritage/bagian_utara.webp";
@@ -100,6 +101,7 @@ export function WaliKelasGallery({
       className="school-gallery is-wali-kelas-gallery"
       aria-label="Wali Kelas"
     >
+      <HomeMarquee className="is-wali-marquee" />
       <h2 className="school-gallery-title">WALI KELAS</h2>
       <SpotGrid
         spots={spots}
@@ -122,6 +124,7 @@ export function HeritageGallery({ spots = HERITAGE_SPOTS, onSelectSpot }) {
       className="school-gallery is-heritage-gallery"
       aria-label="Gallery Heritage"
     >
+      <HomeMarquee className="is-heritage-marquee" />
       <h2 className="school-gallery-title">GALLERY HERITAGE</h2>
       <SpotGrid spots={spots} gridClass="is-heritage" onSelect={onSelectSpot} />
     </section>
@@ -134,6 +137,7 @@ export function CornerGallery({ spots = CORNER_SPOTS, onSelectSpot }) {
       className="school-gallery is-corner-gallery"
       aria-label="School Corner"
     >
+      <HomeMarquee className="is-corner-marquee" />
       <h2 className="school-gallery-title">SCHOOL CORNER</h2>
       <SpotGrid spots={spots} gridClass="is-corner" onSelect={onSelectSpot} />
     </section>

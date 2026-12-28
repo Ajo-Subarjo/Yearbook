@@ -368,6 +368,16 @@
   translate: 0 0;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .school-spot.is-visible .school-spot-frame:hover,
+  .school-gallery.is-heritage-gallery .school-spot:not(.is-aula) .school-spot-frame:hover,
+  .school-gallery.is-heritage-gallery .school-spot.is-aula .school-spot-frame:hover {
+    scale: 1.06;
+    rotate: 1deg;
+  }
+
+}
+
 .school-spot-frame {
   scale: 0.94;
   transition:
@@ -388,6 +398,16 @@
 .school-gallery.is-heritage-active .school-spot:not(.is-aula) .school-spot-frame,
 .school-gallery.is-heritage-gallery .school-spot.is-aula .school-spot-frame {
   scale: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .school-spot-frame,
+  .school-gallery.is-heritage-gallery .school-spot:not(.is-aula) .school-spot-frame {
+    transition:
+      box-shadow 220ms ease,
+      scale 650ms cubic-bezier(0.2, 0.7, 0.25, 1),
+      rotate 220ms ease;
+  }
 }
 
 /* ==========================================================================

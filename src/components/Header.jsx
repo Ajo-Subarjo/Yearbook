@@ -5,9 +5,13 @@ export default function Header({
   extracurricularHref,
   guruHref,
   sejarahHref,
+  dovertyHref,
+  celebrationHref,
   isExtracurricularPage,
   isGuruPage,
   isSejarahPage,
+  isDovertyPage,
+  isCelebrationPage,
 }) {
   return (
     <header className="headbar">
@@ -34,6 +38,20 @@ export default function Header({
         aria-current={isSejarahPage ? "page" : undefined}
       >
         Sejarah
+      </a>
+      <a
+        className="headbar-link"
+        href={dovertyHref}
+        aria-current={isDovertyPage ? "page" : undefined}
+      >
+        Doverty
+      </a>
+      <a
+        className="headbar-link"
+        href={celebrationHref}
+        aria-current={isCelebrationPage ? "page" : undefined}
+      >
+        Celebration
       </a>
     </header>
   );

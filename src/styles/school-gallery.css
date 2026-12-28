@@ -15,8 +15,13 @@
   padding-bottom: clamp(80px, 14svh, 128px);
 }
 
+.school-gallery.is-heritage-gallery {
+  background: #383232;
+}
+
 .school-gallery.is-corner-gallery {
   padding-bottom: 12px;
+  background: var(--palette-1);
 }
 
 .school-gallery-title {
