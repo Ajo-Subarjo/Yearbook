@@ -56,17 +56,19 @@ function yearbookRoutes() {
         });
       }
 
-      this.emitFile({
-        type: "asset",
-        fileName: "extraculiculer/index.html",
-        source: entryPage.source,
-      });
-
-      this.emitFile({
-        type: "asset",
-        fileName: "guru/index.html",
-        source: entryPage.source,
-      });
+      for (const route of [
+        "extraculiculer",
+        "guru",
+        "sejarah",
+        "doverty",
+        "celebration",
+      ]) {
+        this.emitFile({
+          type: "asset",
+          fileName: `${route}/index.html`,
+          source: entryPage.source,
+        });
+      }
     },
   };
 }
