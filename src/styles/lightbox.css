@@ -70,7 +70,7 @@
   color: var(--palette-7);
   font-size: 24px;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--cursor-hand);
 }
 
 @media (max-width: 600px) and (orientation: portrait) {

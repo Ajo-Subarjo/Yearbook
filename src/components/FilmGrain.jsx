@@ -26,8 +26,10 @@ export default function FilmGrain() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const smallScreen = window.matchMedia("(max-width: 600px)");
+    const mediaElements = Array.from(document.querySelectorAll(MEDIA_SELECTOR));
     let imageData;
     let intervalId;
+    let grainScale = GRAIN_SCALE;
 
     function drawGrain() {
       if (!imageData) return;
@@ -42,37 +44,50 @@ export default function FilmGrain() {
       }
 
       context.putImageData(imageData, 0, 0);
-      document.querySelectorAll(MEDIA_SELECTOR).forEach((media) => {
+      mediaElements.forEach((media) => {
         const bounds = media.getBoundingClientRect();
-        context.clearRect(bounds.left, bounds.top, bounds.width, bounds.height);
+        context.clearRect(
+          bounds.left * grainScale,
+          bounds.top * grainScale,
+          bounds.width * grainScale,
+          bounds.height * grainScale,
+        );
       });
     }
 
     function resizeCanvas() {
-      canvas.width = Math.max(1, Math.ceil(window.innerWidth * GRAIN_SCALE));
-      canvas.height = Math.max(1, Math.ceil(window.innerHeight * GRAIN_SCALE));
+      grainScale = smallScreen.matches ? 0.35 : GRAIN_SCALE;
+      canvas.width = Math.max(1, Math.ceil(window.innerWidth * grainScale));
+      canvas.height = Math.max(1, Math.ceil(window.innerHeight * grainScale));
       imageData = context.createImageData(canvas.width, canvas.height);
       drawGrain();
     }
 
     function updateAnimation() {
       window.clearInterval(intervalId);
-      if (!reducedMotion.matches) {
-        intervalId = window.setInterval(drawGrain, smallScreen.matches ? 160 : 42);
+      if (!reducedMotion.matches && !document.hidden) {
+        intervalId = window.setInterval(drawGrain, smallScreen.matches ? 220 : 42);
       }
+    }
+
+    function handleScreenSizeChange() {
+      resizeCanvas();
+      updateAnimation();
     }
 
     resizeCanvas();
     updateAnimation();
     window.addEventListener("resize", resizeCanvas);
+    document.addEventListener("visibilitychange", updateAnimation);
     reducedMotion.addEventListener("change", updateAnimation);
-    smallScreen.addEventListener("change", updateAnimation);
+    smallScreen.addEventListener("change", handleScreenSizeChange);
 
     return () => {
       window.clearInterval(intervalId);
       window.removeEventListener("resize", resizeCanvas);
+      document.removeEventListener("visibilitychange", updateAnimation);
       reducedMotion.removeEventListener("change", updateAnimation);
-      smallScreen.removeEventListener("change", updateAnimation);
+      smallScreen.removeEventListener("change", handleScreenSizeChange);
     };
   }, [isEnabled]);
 

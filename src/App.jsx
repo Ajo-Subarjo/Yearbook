@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import BackgroundMusic from "./components/BackgroundMusic.jsx";
 import Footer from "./components/Footer.jsx";
 import FilmGrain from "./components/FilmGrain.jsx";
 import Header from "./components/Header.jsx";
@@ -109,7 +108,6 @@ export default function App() {
       )}
       {(view === "home" || view === "sejarah") && <FilmGrain />}
       {view !== "yearbook" && <Footer />}
-      <BackgroundMusic />
     </>
   );
 }

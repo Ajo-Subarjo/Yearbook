@@ -18,7 +18,7 @@
   border: 0;
   background: transparent;
   color: var(--palette-5);
-  cursor: pointer;
+  cursor: var(--cursor-hand);
   font-size: 10px;
   letter-spacing: 0.16em;
 }

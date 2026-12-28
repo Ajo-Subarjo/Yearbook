@@ -260,7 +260,7 @@
   padding: 0;
   border: 1px solid var(--palette-5);
   background: var(--palette-7);
-  cursor: pointer;
+  cursor: var(--cursor-hand);
 }
 
 .school-gallery.is-heritage-gallery .school-spot-frame,

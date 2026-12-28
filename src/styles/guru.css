@@ -99,7 +99,7 @@
   border: 0;
   overflow: hidden;
   background: #fff;
-  cursor: pointer;
+  cursor: var(--cursor-hand);
 }
 
 .guru-photo img {
