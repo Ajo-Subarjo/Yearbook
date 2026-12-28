@@ -5,6 +5,7 @@ import iconExverty from "../assets/LOGO.png";
 import iconMale from "../assets/male.png";
 import iconFemale from "../assets/female.png";
 import gedungImg from "../assets/gedung.webp";
+import gedungCloudImg from "../assets/gedung-cloud.webp";
 import cloudImg from "../assets/cloudsmall.webp";
 import cloudImgWide from "../assets/cloudwide.webp";
 import GalleryCarousel from "../components/GalleryCarousel.jsx";
@@ -86,6 +87,51 @@ function usePinnedPanels(containerRef) {
   }, [containerRef]);
 }
 
+function useHeroParallax(containerRef) {
+  useEffect(() => {
+    const container = containerRef.current;
+    const hero = container?.querySelector(".home-hero");
+    if (!hero) return undefined;
+
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      timeline
+        .to(hero.querySelector(".hero-layer.is-clouds"), {
+          yPercent: 30,
+          ease: "none",
+        }, 0)
+        .to(hero.querySelector(".hero-layer.is-buildings"), {
+          yPercent: 18,
+          ease: "none",
+        }, 0)
+        .to(hero.querySelector(".hero-layer.is-building-clouds"), {
+          yPercent: 12,
+          ease: "none",
+        }, 0)
+        .to(hero.querySelector(".hero-cloud-bottom"), {
+          yPercent: -40,
+          ease: "none",
+        }, 0)
+        .to(hero.querySelector(".hero-artwork"), {
+          yPercent: -22,
+          ease: "none",
+        }, 0);
+    });
+
+    return () => media.revert();
+  }, [containerRef]);
+}
+
 function useScrollReveal(containerRef) {
   useEffect(() => {
     const container = containerRef.current;
@@ -147,6 +193,11 @@ function HeroBackdrop() {
       <div className="hero-layer is-buildings">
         <img className="hero-building is-left" src={gedungImg} alt="" draggable="false" />
         <img className="hero-building is-right" src={gedungImg} alt="" draggable="false" />
+      </div>
+
+      <div className="hero-layer is-building-clouds">
+        <img className="hero-building-cloud is-left" src={gedungCloudImg} alt="" draggable="false" />
+        <img className="hero-building-cloud is-right" src={gedungCloudImg} alt="" draggable="false" />
       </div>
 
       <div className="hero-layer is-ground">
@@ -221,6 +272,7 @@ export default function HomePage({ onSelectClass }) {
   const [selectedSpot, setSelectedSpot] = useState(null);
 
   usePinnedPanels(homePageRef);
+  useHeroParallax(homePageRef);
   useScrollReveal(homePageRef);
 
   return (

@@ -61,12 +61,17 @@
   z-index: 2;
 }
 
-.hero-layer.is-ground {
+.hero-layer.is-building-clouds {
   z-index: 3;
 }
 
+.hero-layer.is-ground {
+  z-index: 4;
+}
+
 .hero-cloud,
-.hero-building {
+.hero-building,
+.hero-building-cloud {
   position: absolute;
   display: block;
   height: auto;
@@ -87,8 +92,14 @@
 }
 
 .hero-building {
-  bottom: calc(var(--hero-carousel-height) / 2 + 3%);
+  bottom: calc(var(--hero-carousel-height) / 2 + 8%);
   width: min(clamp(180px, 50vw, 620px), 42svh);
+  transform-origin: bottom center;
+}
+
+.hero-building-cloud {
+  bottom: calc(var(--hero-carousel-height) / 2 + 10%);
+  width: min(clamp(180px, 50vw, 620px), 48svh);
   transform-origin: bottom center;
 }
 
@@ -97,7 +108,17 @@
   transform: scaleX(-1) rotate(-2deg);
 }
 
+.hero-building-cloud.is-left {
+  left: -4vw;
+  transform: scaleX(-1) rotate(-2deg);
+}
+
 .hero-building.is-right {
+  right: -4vw;
+  transform: rotate(-2deg);
+}
+
+.hero-building-cloud.is-right {
   right: -4vw;
   transform: rotate(-2deg);
 }
@@ -114,7 +135,7 @@
 .hero-ground-cloud-wrap {
   position: absolute;
   bottom: calc(var(--hero-carousel-height) / 2);
-  left: 45%;
+  left: 50%;
   width: max(100%, 100vw);
   height: min(clamp(80px, 13vw, 190px), 18svh);
   overflow: show;
@@ -242,8 +263,18 @@
     margin-top: 2svh;
   }
 
+  .hero-building.is-left {
+    left: -15vw;
+    transform: scaleX(-1) rotate(-2deg);
+  }
+
+  .hero-building.is-right {
+    right: -15vw;
+    transform: rotate(-2deg);
+  }
+
   .hero-building {
-    bottom: calc(var(--hero-carousel-height) / 2 + 3% + 3svh);
+    bottom: calc(var(--hero-carousel-height) / 2 + 7% + 3svh);
   }
 
   .hero-ground-cloud-wrap {
