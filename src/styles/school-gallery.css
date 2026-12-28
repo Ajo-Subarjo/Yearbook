@@ -16,7 +16,7 @@
 }
 
 .school-gallery.is-heritage-gallery {
-  background: #383232;
+  background: var(--palette-2);
 }
 
 .school-gallery.is-corner-gallery {

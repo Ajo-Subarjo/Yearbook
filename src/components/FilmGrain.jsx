@@ -58,7 +58,7 @@ export default function FilmGrain() {
     }
 
     function resizeCanvas() {
-      grainScale = smallScreen.matches ? 0.35 : GRAIN_SCALE;
+      grainScale = smallScreen.matches ? 0.75 : GRAIN_SCALE;
       canvas.width = Math.max(1, Math.ceil(window.innerWidth * grainScale));
       canvas.height = Math.max(1, Math.ceil(window.innerHeight * grainScale));
       imageData = context.createImageData(canvas.width, canvas.height);
