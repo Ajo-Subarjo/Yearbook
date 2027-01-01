@@ -10,6 +10,8 @@ import SejarahPage from "./pages/SejarahPage.jsx";
 import DovertyPage from "./pages/DovertyPage.jsx";
 import CelebrationPage from "./pages/CelebrationPage.jsx";
 import YearbookPage from "./pages/YearbookPage.jsx";
+import PesanPage from "./pages/PesanPage.jsx";
+import MemoPage from "./pages/MemoPage.jsx";
 import { classNames } from "./data/archives.js";
 
 const basePath = import.meta.env.BASE_URL;
@@ -29,6 +31,8 @@ function getInitialView() {
   if (/^\/sejarah(\/|$)/.test(routePath)) return "sejarah";
   if (/^\/doverty(\/|$)/.test(routePath)) return "doverty";
   if (/^\/celebration(\/|$)/.test(routePath)) return "celebration";
+  if (/^\/pesan(\/|$)/.test(routePath)) return "pesan";
+  if (/^\/memo(\/|$)/.test(routePath)) return "memo";
   return "home";
 }
 
@@ -68,6 +72,10 @@ export default function App() {
               ? "EXVERTY 33 — Doverty"
               : view === "celebration"
                 ? "EXVERTY 33 — Celebration"
+                : view === "pesan"
+                  ? "EXVERTY 33 — Pesan"
+                  : view === "memo"
+                    ? "EXVERTY 33 — Memo"
         : "EXVERTY 33 — Yearbook";
   }, [view]);
 
@@ -105,11 +113,15 @@ export default function App() {
         sejarahHref={`${basePath}sejarah/`}
         dovertyHref={`${basePath}doverty/`}
         celebrationHref={`${basePath}celebration/`}
+        pesanHref={`${basePath}pesan/`}
+        memoHref={`${basePath}memo/`}
         isExtracurricularPage={view === "extraculiculer"}
         isGuruPage={view === "guru"}
         isSejarahPage={view === "sejarah"}
         isDovertyPage={view === "doverty"}
         isCelebrationPage={view === "celebration"}
+        isPesanPage={view === "pesan"}
+        isMemoPage={view === "memo"}
       />
 
       {view === "yearbook" ? (
@@ -128,11 +140,25 @@ export default function App() {
         <DovertyPage />
       ) : view === "celebration" ? (
         <CelebrationPage />
+      ) : view === "pesan" ? (
+        <PesanPage />
+      ) : view === "memo" ? (
+        <MemoPage />
       ) : (
         <HomePage onSelectClass={switchToClass} />
       )}
-      {(view === "home" || view === "sejarah") && <FilmGrain />}
-      {view !== "yearbook" && <Footer />}
+      <FilmGrain />
+      {view !== "yearbook" && (
+        <Footer
+          className={
+            view === "pesan"
+              ? "yearbook-footer-pesan"
+              : view === "memo"
+                ? "yearbook-footer-memo"
+                : ""
+          }
+        />
+      )}
     </>
   );
 }

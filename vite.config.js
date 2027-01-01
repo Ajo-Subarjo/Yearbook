@@ -62,6 +62,8 @@ function yearbookRoutes() {
         "sejarah",
         "doverty",
         "celebration",
+        "pesan",
+        "memo",
       ]) {
         this.emitFile({
           type: "asset",

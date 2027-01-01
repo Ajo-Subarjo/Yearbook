@@ -3,15 +3,6 @@ import { useEffect, useRef, useState } from "react";
 const GRAIN_SCALE = 0.5;
 const GRAIN_ALPHA_MIN = 15;
 const GRAIN_ALPHA_RANGE = 41;
-const MEDIA_SELECTOR = [
-  ".gallery-card",
-  ".school-spot-frame",
-  ".activity-photo",
-  ".guru-photo",
-  ".cover-image",
-  ".portrait-card img",
-  ".guru-zoom-photo",
-].join(", ");
 
 export default function FilmGrain() {
   const canvasRef = useRef(null);
@@ -25,26 +16,13 @@ export default function FilmGrain() {
     if (!canvas || !context) return undefined;
 
     const smallScreen = window.matchMedia("(max-width: 600px)");
-    const mediaElements = Array.from(document.querySelectorAll(MEDIA_SELECTOR)).filter(
-      (media) => !media.closest(".school-gallery.is-heritage-gallery"),
-    );
     let imageData;
     let grainScale = GRAIN_SCALE;
     let renderFrame = 0;
 
     function renderGrain() {
       if (!imageData) return;
-
       context.putImageData(imageData, 0, 0);
-      mediaElements.forEach((media) => {
-        const bounds = media.getBoundingClientRect();
-        context.clearRect(
-          bounds.left * grainScale,
-          bounds.top * grainScale,
-          bounds.width * grainScale,
-          bounds.height * grainScale,
-        );
-      });
     }
 
     function resizeCanvas() {

@@ -8,17 +8,21 @@ export default function Header({
   sejarahHref,
   dovertyHref,
   celebrationHref,
+  pesanHref,
+  memoHref,
   isExtracurricularPage,
   isGuruPage,
   isSejarahPage,
   isDovertyPage,
   isCelebrationPage,
+  isPesanPage,
+  isMemoPage,
 }) {
   return (
     <header className="headbar">
       <button className="headbar-title" type="button" onClick={onGoHome}>
         <img src={logo} alt="" />
-        YEARBOOK
+        EXVERTY
       </button>
       <a
         className="headbar-link"
@@ -54,6 +58,20 @@ export default function Header({
         aria-current={isCelebrationPage ? "page" : undefined}
       >
         Celebration
+      </a>
+      <a
+        className="headbar-link"
+        href={pesanHref}
+        aria-current={isPesanPage ? "page" : undefined}
+      >
+        Pesan
+      </a>
+      <a
+        className="headbar-link"
+        href={memoHref}
+        aria-current={isMemoPage ? "page" : undefined}
+      >
+        Memo
       </a>
     </header>
   );
