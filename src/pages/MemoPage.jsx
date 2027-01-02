@@ -61,7 +61,7 @@ const TV_SCREENS = [
       top: "48.8%",
       width: "21.2%",
       height: "18.5%",
-      transform: "rotate(-0.6deg)",
+      transform: "rotate(0deg)",
     },
   },
   {
@@ -72,7 +72,7 @@ const TV_SCREENS = [
       top: "74.1%",
       width: "28.9%",
       height: "20.4%",
-      transform: "rotate(-0.4deg)",
+      transform: "rotate(1deg)",
     },
   },
   {
