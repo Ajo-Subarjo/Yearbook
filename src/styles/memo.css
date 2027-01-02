@@ -154,13 +154,16 @@
 .memo-tv-screen {
   position: absolute;
   padding: 0;
-  border: 2px solid #f5f5f5;
-  border-radius: 10% / 13%;
+  border: 0;
+  outline: none;
+  border-radius: 16px;
   overflow: hidden;
-  background: #141414;
+  background: #0a0a0a;
   box-shadow:
-    inset 0 0 18px 4px rgb(0 0 0 / 62%),
-    inset 0 2px 6px rgb(255 255 255 / 22%);
+    inset 0 0 28px 12px rgb(0 0 0 / 88%),
+    inset 0 4px 14px rgb(0 0 0 / 60%),
+    0 0 14px 4px rgb(0 0 0 / 48%),
+    0 2px 6px rgb(40 40 40 / 40%);
   transform-origin: center center;
   cursor: pointer;
   pointer-events: auto;
@@ -199,11 +202,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0.72;
   filter: contrast(1.08) saturate(0.84) brightness(0.96);
   transform: scale(1.04);
 }
 
-/* CRT convex glass glare + tube edge vignette */
+/* CRT convex glass glare + black vignette edge */
 .memo-tv-screen::before {
   content: "";
   position: absolute;
@@ -212,14 +216,15 @@
   background:
     radial-gradient(
       ellipse at 32% 24%,
-      rgb(255 255 255 / 18%) 0%,
-      rgb(255 255 255 / 5%) 24%,
-      rgb(255 255 255 / 0%) 52%
+      rgb(255 255 255 / 14%) 0%,
+      rgb(255 255 255 / 4%) 22%,
+      rgb(255 255 255 / 0%) 50%
     ),
     radial-gradient(
       ellipse at center,
-      rgb(0 0 0 / 0%) 52%,
-      rgb(0 0 0 / 48%) 100%
+      rgb(0 0 0 / 0%) 45%,
+      rgb(0 0 0 / 65%) 78%,
+      rgb(0 0 0 / 92%) 100%
     );
   pointer-events: none;
 }

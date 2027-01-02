@@ -34,27 +34,57 @@ const TV_SCREENS = [
   {
     id: "top",
     initialClip: 0,
-    style: { left: "45.8%", top: "17.7%", width: "31.2%", height: "22.1%" },
+    style: {
+      left: "44%",
+      top: "17.7%",
+      width: "33.2%",
+      height: "22.1%",
+      transform: "rotate(1deg)",
+    },
   },
   {
     id: "mid-left",
     initialClip: 2,
-    style: { left: "32.7%", top: "48.6%", width: "26.4%", height: "15.9%" },
+    style: {
+      left: "32.7%",
+      top: "48.3%",
+      width: "26.4%",
+      height: "15.9%",
+      transform: "rotate(2deg)",
+    },
   },
   {
     id: "mid-right",
     initialClip: 4,
-    style: { left: "65.4%", top: "48.8%", width: "21.2%", height: "18.5%" },
+    style: {
+      left: "65.4%",
+      top: "48.8%",
+      width: "21.2%",
+      height: "18.5%",
+      transform: "rotate(-0.6deg)",
+    },
   },
   {
     id: "bot-left",
     initialClip: 7,
-    style: { left: "20.5%", top: "74.1%", width: "28.9%", height: "20.4%" },
+    style: {
+      left: "20.5%",
+      top: "74.1%",
+      width: "28.9%",
+      height: "20.4%",
+      transform: "rotate(-0.4deg)",
+    },
   },
   {
     id: "bot-right",
     initialClip: 9,
-    style: { left: "67.6%", top: "74.9%", width: "24.4%", height: "19.6%" },
+    style: {
+      left: "67.6%",
+      top: "74.9%",
+      width: "24.4%",
+      height: "19.6%",
+      transform: "rotate(1deg)",
+    },
   },
 ];
 
@@ -65,9 +95,32 @@ function TvScreen({ initialClip, style, isMuted, onToggleAudio }) {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) return undefined;
+
     video.muted = isMuted;
-    video.play().catch(() => {});
+    let cleanupUnlock = null;
+
+    video.play().catch(() => {
+      if (!isMuted) {
+        video.muted = true;
+        video.play().catch(() => {});
+
+        const unlock = () => {
+          video.muted = false;
+          video.play().catch(() => {});
+          window.removeEventListener("pointerdown", unlock);
+          window.removeEventListener("keydown", unlock);
+        };
+        window.addEventListener("pointerdown", unlock, { once: true });
+        window.addEventListener("keydown", unlock, { once: true });
+        cleanupUnlock = () => {
+          window.removeEventListener("pointerdown", unlock);
+          window.removeEventListener("keydown", unlock);
+        };
+      }
+    });
+
+    return () => cleanupUnlock?.();
   }, [clipIndex, isMuted]);
 
   function handleEnded() {
@@ -100,7 +153,13 @@ function TvScreen({ initialClip, style, isMuted, onToggleAudio }) {
 }
 
 function formatTime(date = new Date()) {
-  return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const pad = (value) => String(value).padStart(2, "0");
+  const yy = String(date.getFullYear()).slice(-2);
+  const mm = pad(date.getMonth() + 1);
+  const dd = pad(date.getDate());
+  const hh = pad(date.getHours());
+  const min = pad(date.getMinutes());
+  return `${yy}/${mm}/${dd}/${hh}-${min}`;
 }
 
 function normalizeMessage(entry) {
@@ -145,7 +204,7 @@ export default function MemoPage() {
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
   const [name, setName] = useState("");
   const [draft, setDraft] = useState("");
-  const [activeAudioId, setActiveAudioId] = useState(null);
+  const [activeAudioId, setActiveAudioId] = useState(TV_SCREENS[0].id);
 
   const drops = useMemo(() => createRainDrops(messages), [messages]);
   const trimmedDraft = draft.trim();
