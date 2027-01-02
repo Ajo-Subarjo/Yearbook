@@ -81,7 +81,7 @@ function yearbookRoutes() {
 }
 
 export default defineConfig({
-  base: "/exverty33-yrbook/",
+  base: process.env.VITE_BASE_PATH || "/",
   publicDir: false,
   plugins: [react(), yearbookRoutes()],
 });
