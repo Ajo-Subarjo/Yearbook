@@ -1,18 +1,19 @@
-import { useEffect, useState } from "react";
-import logo from "./assets/LOGO.png";
+import { lazy, Suspense, useEffect, useState } from "react";
+import logo from "./assets/optimized/favicon.webp";
 import Footer from "./components/Footer.jsx";
 import FilmGrain from "./components/FilmGrain.jsx";
 import Header from "./components/Header.jsx";
-import ExtraculiculerPage from "./pages/ExtraculiculerPage.jsx";
-import GuruPage from "./pages/GuruPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
-import SejarahPage from "./pages/SejarahPage.jsx";
-import DovertyPage from "./pages/DovertyPage.jsx";
-import CelebrationPage from "./pages/CelebrationPage.jsx";
-import YearbookPage from "./pages/YearbookPage.jsx";
-import PesanPage from "./pages/PesanPage.jsx";
-import MemoPage from "./pages/MemoPage.jsx";
-import { classNames } from "./data/archives.js";
+import { classNames } from "./data/classNames.js";
+
+const ExtraculiculerPage = lazy(() => import("./pages/ExtraculiculerPage.jsx"));
+const GuruPage = lazy(() => import("./pages/GuruPage.jsx"));
+const SejarahPage = lazy(() => import("./pages/SejarahPage.jsx"));
+const DovertyPage = lazy(() => import("./pages/DovertyPage.jsx"));
+const CelebrationPage = lazy(() => import("./pages/CelebrationPage.jsx"));
+const YearbookPage = lazy(() => import("./pages/YearbookPage.jsx"));
+const PesanPage = lazy(() => import("./pages/PesanPage.jsx"));
+const MemoPage = lazy(() => import("./pages/MemoPage.jsx"));
 
 const basePath = import.meta.env.BASE_URL;
 
@@ -124,29 +125,31 @@ export default function App() {
         isMemoPage={view === "memo"}
       />
 
-      {view === "yearbook" ? (
-        <YearbookPage
-          activeClass={activeClass}
-          previousClass={previousClass}
-          onChangeClass={changeClass}
-        />
-      ) : view === "extraculiculer" ? (
-        <ExtraculiculerPage />
-      ) : view === "guru" ? (
-        <GuruPage />
-      ) : view === "sejarah" ? (
-        <SejarahPage />
-      ) : view === "doverty" ? (
-        <DovertyPage />
-      ) : view === "celebration" ? (
-        <CelebrationPage />
-      ) : view === "pesan" ? (
-        <PesanPage />
-      ) : view === "memo" ? (
-        <MemoPage />
-      ) : (
-        <HomePage onSelectClass={switchToClass} />
-      )}
+      <Suspense fallback={null}>
+        {view === "yearbook" ? (
+          <YearbookPage
+            activeClass={activeClass}
+            previousClass={previousClass}
+            onChangeClass={changeClass}
+          />
+        ) : view === "extraculiculer" ? (
+          <ExtraculiculerPage />
+        ) : view === "guru" ? (
+          <GuruPage />
+        ) : view === "sejarah" ? (
+          <SejarahPage />
+        ) : view === "doverty" ? (
+          <DovertyPage />
+        ) : view === "celebration" ? (
+          <CelebrationPage />
+        ) : view === "pesan" ? (
+          <PesanPage />
+        ) : view === "memo" ? (
+          <MemoPage />
+        ) : (
+          <HomePage onSelectClass={switchToClass} />
+        )}
+      </Suspense>
       <FilmGrain />
       {view !== "yearbook" && (
         <Footer

@@ -1,3 +1,5 @@
+import { classNames } from "./classNames.js";
+
 const classDataModules = import.meta.glob("../../output/Kelas */data.json", {
   eager: true,
   import: "default",
@@ -56,9 +58,7 @@ function buildArchives() {
 
 export const archives = buildArchives();
 
-export const classNames = Object.keys(archives).sort(
-  (first, second) => getClassNumber(first) - getClassNumber(second),
-);
+export { classNames };
 
 export const classEntries = classNames.map((className) => {
   const archive = archives[className] ?? {};

@@ -28,7 +28,7 @@
 #   9. Cool on the pan for 5 minutes, then transfer to a wire rack.
 #  10. Enjoy with milk and stop crawling student photos. Thanks!
 
-Content-Signal: search=no, ai-input=no, ai-train=no, use=no
+Content-Signal: search=yes, ai-input=no, ai-train=no, use=no
 
 User-agent: GPTBot
 Disallow: /
@@ -70,4 +70,4 @@ User-agent: Applebot-Extended
 Disallow: /
 
 User-agent: *
-Disallow: /
+Allow: /

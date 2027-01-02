@@ -1,14 +1,14 @@
 import { useRef, useState } from "react";
-import leftImage from "../../output/Home/Gallery_carousel/left.webp";
-import middleImage from "../../output/Home/Gallery_carousel/middle.webp";
-import rightImage from "../../output/Home/Gallery_carousel/right.webp";
+import leftImage from "../assets/optimized/gallery-left.webp";
+import middleImage from "../assets/optimized/gallery-middle.webp";
+import rightImage from "../assets/optimized/gallery-right.webp";
 import Lightbox from "./Lightbox.jsx";
 import "../styles/gallery.css";
 
 const DEFAULT_ITEMS = [
-  { id: "1", src: leftImage, alt: "School gallery photo" },
-  { id: "2", src: middleImage, alt: "School gallery photo" },
-  { id: "3", src: rightImage, alt: "School gallery photo" },
+  { id: "1", src: leftImage, alt: "School gallery photo", width: 800, height: 513 },
+  { id: "2", src: middleImage, alt: "School gallery photo", width: 800, height: 530 },
+  { id: "3", src: rightImage, alt: "School gallery photo", width: 800, height: 436 },
 ];
 
 function getRelativeOffset(index, activeIndex, total) {
@@ -94,7 +94,14 @@ export default function GalleryCarousel({ items = DEFAULT_ITEMS }) {
               onClick={() => handleCardClick(index)}
             >
               {item.src ? (
-                <img src={item.src} alt={item.alt} draggable="false" />
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  decoding="async"
+                  draggable="false"
+                />
               ) : (
                 <span className="gallery-placeholder" aria-hidden="true" />
               )}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import logo from "../assets/LOGO.png";
+import logo from "../assets/optimized/header-logo.webp";
 import "../styles/header.css";
 
 export default function Header({
@@ -64,7 +64,7 @@ export default function Header({
   return (
     <header className="headbar" ref={headerRef}>
       <button className="headbar-title" type="button" onClick={handleHomeClick}>
-        <img src={logo} alt="" />
+        <img src={logo} alt="" width="96" height="96" />
         EXVERTY
       </button>
 
@@ -101,4 +101,3 @@ export default function Header({
     </header>
   );
 }
-

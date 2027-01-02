@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import iconExverty from "../assets/LOGO.png";
-import iconMale from "../assets/male.png";
-import iconFemale from "../assets/female.png";
+import iconExverty from "../assets/optimized/logo.webp";
+import iconMale from "../assets/optimized/male.webp";
+import iconFemale from "../assets/optimized/female.webp";
 import gedungImg from "../assets/gedung.webp";
 import gedungCloudImg from "../assets/gedung-cloud.webp";
 import cloudImg from "../assets/cloudsmall.webp";
@@ -191,18 +191,18 @@ function HeroBackdrop() {
   return (
     <div className="hero-backdrop" aria-hidden="true">
       <div className="hero-layer is-clouds">
-        <img className="hero-cloud is-left" src={cloudImg} alt="" draggable="false" />
-        <img className="hero-cloud is-right" src={cloudImg} alt="" draggable="false" />
+        <img className="hero-cloud is-left" src={cloudImg} alt="" width="1920" height="1920" draggable="false" />
+        <img className="hero-cloud is-right" src={cloudImg} alt="" width="1920" height="1920" draggable="false" />
       </div>
 
       <div className="hero-layer is-buildings">
-        <img className="hero-building is-left" src={gedungImg} alt="" draggable="false" />
-        <img className="hero-building is-right" src={gedungImg} alt="" draggable="false" />
+        <img className="hero-building is-left" src={gedungImg} alt="" width="1920" height="1920" draggable="false" />
+        <img className="hero-building is-right" src={gedungImg} alt="" width="1920" height="1920" draggable="false" />
       </div>
 
       <div className="hero-layer is-building-clouds">
-        <img className="hero-building-cloud is-left" src={gedungCloudImg} alt="" draggable="false" />
-        <img className="hero-building-cloud is-right" src={gedungCloudImg} alt="" draggable="false" />
+        <img className="hero-building-cloud is-left" src={gedungCloudImg} alt="" width="1920" height="1920" draggable="false" />
+        <img className="hero-building-cloud is-right" src={gedungCloudImg} alt="" width="1920" height="1920" draggable="false" />
       </div>
 
       <div className="hero-layer is-ground">
@@ -212,12 +212,17 @@ function HeroBackdrop() {
               className="hero-cloud-bottom is-back"
               src={cloudImgWideBack}
               alt=""
+              width="1920"
+              height="1920"
+              fetchPriority="high"
               draggable="false"
             />
             <img
               className="hero-cloud-bottom"
               src={cloudImgWide}
               alt=""
+              width="1920"
+              height="1920"
               draggable="false"
             />
           </div>
@@ -260,18 +265,24 @@ function HeroArtwork() {
         className="hero-character is-female"
         src={iconFemale}
         alt=""
+        width="384"
+        height="512"
         draggable="false"
       />
       <img
         className="hero-logo"
         src={iconExverty}
         alt="Exverty 33 logo"
+        width="768"
+        height="768"
         draggable="false"
       />
       <img
         className="hero-character is-male"
         src={iconMale}
         alt=""
+        width="384"
+        height="512"
         draggable="false"
       />
     </div>
