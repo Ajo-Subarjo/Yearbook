@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import memo from "../data/memo.json";
 import televisionImage from "../assets/analogue_tv.webp";
-import clip12_1 from "../../output/clips_720p/12.1.mp4";
-import clip12_2 from "../../output/clips_720p/12.2.mp4";
-import clip12_3 from "../../output/clips_720p/12.3.mp4";
-import clip12_4 from "../../output/clips_720p/12.4.mp4";
-import clip12_5 from "../../output/clips_720p/12.5.mp4";
-import clip12_6 from "../../output/clips_720p/12.6.mp4";
-import clip12_7 from "../../output/clips_720p/12.7.mp4";
-import clip12_8 from "../../output/clips_720p/12.8.mp4";
-import clip12_9 from "../../output/clips_720p/12.9.mp4";
-import clip12_10 from "../../output/clips_720p/12.10.mp4";
-import clip12_11 from "../../output/clips_720p/12.11.mp4";
+import clip12_1 from "../../output/clips_480p/12.1.mp4";
+import clip12_2 from "../../output/clips_480p/12.2.mp4";
+import clip12_3 from "../../output/clips_480p/12.3.mp4";
+import clip12_4 from "../../output/clips_480p/12.4.mp4";
+import clip12_5 from "../../output/clips_480p/12.5.mp4";
+import clip12_6 from "../../output/clips_480p/12.6.mp4";
+import clip12_7 from "../../output/clips_480p/12.7.mp4";
+import clip12_8 from "../../output/clips_480p/12.8.mp4";
+import clip12_9 from "../../output/clips_480p/12.9.mp4";
+import clip12_10 from "../../output/clips_480p/12.10.mp4";
+import clip12_11 from "../../output/clips_480p/12.11.mp4";
 import "../styles/memo.css";
 
 const MIN_DROP_COUNT = 12;
