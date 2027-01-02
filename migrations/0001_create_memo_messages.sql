@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS memo_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 24),
+  text TEXT NOT NULL CHECK (length(text) BETWEEN 1 AND 60),
+  created_at TEXT NOT NULL
+);

@@ -1,7 +1,4 @@
 {
-  "rainMessages": [
-    { "name": "Exverty", "text": "test", "createdAt": "27/01/02/12-00" },
-    { "name": "Exverty", "text": "test", "createdAt": "27/01/02/12-05" }
-  ]
+  "rainMessages": []
 }
   

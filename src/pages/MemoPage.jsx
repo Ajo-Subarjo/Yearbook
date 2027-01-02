@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import memo from "../data/memo.json";
 import televisionImage from "../assets/analogue_tv.webp";
 import clip12_1 from "../../output/clips_480p/12.1.mp4";
@@ -15,6 +15,7 @@ import clip12_11 from "../../output/clips_480p/12.11.mp4";
 import "../styles/memo.css";
 
 const MIN_DROP_COUNT = 12;
+const MESSAGE_API_URL = `${import.meta.env.BASE_URL}api/messages`;
 
 const VIDEO_CLIPS = [
   { label: "12.1", src: clip12_1 },
@@ -152,24 +153,17 @@ function TvScreen({ initialClip, style, isMuted, onToggleAudio }) {
   );
 }
 
-function formatTime(date = new Date()) {
-  const pad = (value) => String(value).padStart(2, "0");
-  const yy = String(date.getFullYear()).slice(-2);
-  const mm = pad(date.getMonth() + 1);
-  const dd = pad(date.getDate());
-  const hh = pad(date.getHours());
-  const min = pad(date.getMinutes());
-  return `${yy}/${mm}/${dd}/${hh}-${min}`;
-}
-
-function normalizeMessage(entry) {
+function normalizeMessage(entry, index = 0) {
   if (typeof entry === "string") {
     const text = entry.trim();
-    return text ? { name: "Anonymous", text, createdAt: "" } : null;
+    return text
+      ? { id: `local-${index}`, name: "Anonymous", text, createdAt: "" }
+      : null;
   }
   const text = entry?.text?.trim();
   if (!text) return null;
   return {
+    id: String(entry.id ?? `local-${index}`),
     name: entry.name?.trim() || "Anonymous",
     text,
     createdAt: entry.createdAt?.trim() || "",
@@ -177,7 +171,7 @@ function normalizeMessage(entry) {
 }
 
 const INITIAL_MESSAGES = Array.isArray(memo.rainMessages)
-  ? memo.rainMessages.map(normalizeMessage).filter(Boolean)
+  ? memo.rainMessages.map((message, index) => normalizeMessage(message, index)).filter(Boolean)
   : [];
 
 function createRainDrops(messages) {
@@ -186,40 +180,218 @@ function createRainDrops(messages) {
 
   return Array.from({ length: count }, (_, index) => {
     const message = messages[index % messages.length];
-    const duration = 12 + (index % 6) * 2;
-    return {
-      id: `${index}-${message.name}-${message.text}-${message.createdAt}`,
-      ...message,
-      style: {
-        "--drop-x": `${6 + ((index * 19) % 58)}%`,
-        "--drop-y": `${10 + ((index * 19) % 72)}%`,
-        "--drop-duration": `${duration}s`,
-        "--drop-delay": index === 0 ? "0s" : `${-((index * 3.7) % duration)}s`,
-      },
-    };
+    return createRainDrop(message, index, `initial-${message.id}`);
   });
+}
+
+function createRainDrop(message, index, keyPrefix = message.id) {
+  const duration = 12 + (index % 6) * 2;
+  const delay =
+    keyPrefix === message.id || index === 0
+      ? "0s"
+      : `${-((index * 3.7) % duration)}s`;
+  return {
+    ...message,
+    messageId: message.id,
+    id: `${keyPrefix}-${index}`,
+    style: {
+      "--drop-x": `${6 + ((index * 19) % 58)}%`,
+      "--drop-y": `${10 + ((index * 19) % 72)}%`,
+      "--drop-duration": `${duration}s`,
+      "--drop-delay": delay,
+    },
+  };
+}
+
+function appendRainDrops(currentDrops, messages, startIndex) {
+  const knownIds = new Set(currentDrops.map((drop) => drop.messageId));
+  return [
+    ...currentDrops,
+    ...messages
+      .filter((message) => !knownIds.has(message.id))
+      .map((message, index) =>
+        createRainDrop(message, startIndex + index, message.id),
+      ),
+  ].slice(-50);
+}
+
+function mergeMessages(currentMessages, incomingMessages) {
+  const messagesById = new Map(
+    currentMessages.map((message) => [message.id, message]),
+  );
+
+  incomingMessages.forEach((message) => {
+    messagesById.set(message.id, message);
+  });
+
+  return Array.from(messagesById.values())
+    .sort((first, second) => Number(first.id) - Number(second.id))
+    .slice(-50);
+}
+
+function areMessagesEqual(first, second) {
+  return (
+    first.length === second.length &&
+    first.every((message, index) => {
+      const nextMessage = second[index];
+      return (
+        message.id === nextMessage.id &&
+        message.name === nextMessage.name &&
+        message.text === nextMessage.text &&
+        message.createdAt === nextMessage.createdAt
+      );
+    })
+  );
 }
 
 export default function MemoPage() {
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
+  const [drops, setDrops] = useState(() => createRainDrops(INITIAL_MESSAGES));
   const [name, setName] = useState("");
   const [draft, setDraft] = useState("");
   const [activeAudioId, setActiveAudioId] = useState(TV_SCREENS[0].id);
+  const [messageStatus, setMessageStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const hasLoadedFromDatabase = useRef(false);
+  const knownMessageIds = useRef(new Set(INITIAL_MESSAGES.map((message) => message.id)));
+  const nextDropIndex = useRef(Math.max(MIN_DROP_COUNT, INITIAL_MESSAGES.length));
 
-  const drops = useMemo(() => createRainDrops(messages), [messages]);
   const trimmedDraft = draft.trim();
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    if (!trimmedDraft) return;
+  useEffect(() => {
+    let isMounted = true;
+    let isLoading = false;
 
-    const newMessage = {
-      name: name.trim() || "Anonymous",
-      text: trimmedDraft,
-      createdAt: formatTime(),
+    async function loadMessages() {
+      if (isLoading) return;
+      isLoading = true;
+
+      try {
+        const response = await fetch(MESSAGE_API_URL, {
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+        });
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.error || "Unable to load messages.");
+        }
+        if (!Array.isArray(payload.messages)) {
+          throw new Error("The message service returned an invalid response.");
+        }
+
+        const incomingMessages = payload.messages
+          .map((message, index) => normalizeMessage(message, index))
+          .filter(Boolean)
+          .reverse();
+
+        if (isMounted) {
+          const isFirstLoad = !hasLoadedFromDatabase.current;
+          hasLoadedFromDatabase.current = true;
+          const newMessages = isFirstLoad
+            ? incomingMessages
+            : incomingMessages.filter(
+                (message) => !knownMessageIds.current.has(message.id),
+              );
+          newMessages.forEach((message) =>
+            knownMessageIds.current.add(message.id),
+          );
+
+          setMessages((currentMessages) => {
+            const nextMessages = isFirstLoad
+              ? incomingMessages
+              : mergeMessages(currentMessages, incomingMessages);
+            return areMessagesEqual(currentMessages, nextMessages)
+              ? currentMessages
+              : nextMessages;
+          });
+          if (isFirstLoad) {
+            const initialDrops = createRainDrops(incomingMessages);
+            setDrops(initialDrops);
+            nextDropIndex.current = initialDrops.length;
+          } else if (newMessages.length > 0) {
+            const startIndex = nextDropIndex.current;
+            nextDropIndex.current += newMessages.length;
+            setDrops((currentDrops) =>
+              appendRainDrops(currentDrops, newMessages, startIndex),
+            );
+          }
+          setMessageStatus("");
+        }
+      } catch (error) {
+        if (isMounted) {
+          const message = error instanceof Error ? error.message : "Request failed.";
+          setMessageStatus(
+            hasLoadedFromDatabase.current
+              ? `Live update failed; retrying: ${message}`
+              : `Live messages are unavailable: ${message}`,
+          );
+        }
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    loadMessages();
+    const intervalId = window.setInterval(loadMessages, 5000);
+    window.addEventListener("focus", loadMessages);
+
+    return () => {
+      isMounted = false;
+      window.clearInterval(intervalId);
+      window.removeEventListener("focus", loadMessages);
     };
-    setMessages((current) => [newMessage, ...current]);
-    setDraft("");
+  }, []);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (!trimmedDraft || isSending) return;
+
+    setIsSending(true);
+    setMessageStatus("");
+    try {
+      const response = await fetch(MESSAGE_API_URL, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          text: trimmedDraft,
+        }),
+      });
+      const payload = await response.json();
+      if (!response.ok) {
+        throw new Error(payload.error || "Unable to send message.");
+      }
+
+      const newMessage = normalizeMessage(payload.message);
+      if (!newMessage) {
+        throw new Error("The message service returned an invalid response.");
+      }
+
+      hasLoadedFromDatabase.current = true;
+      const isNewMessage = !knownMessageIds.current.has(newMessage.id);
+      knownMessageIds.current.add(newMessage.id);
+      setMessages((currentMessages) =>
+        mergeMessages(currentMessages, [newMessage]),
+      );
+      if (isNewMessage) {
+        const startIndex = nextDropIndex.current;
+        nextDropIndex.current += 1;
+        setDrops((currentDrops) =>
+          appendRainDrops(currentDrops, [newMessage], startIndex),
+        );
+      }
+      setDraft("");
+      setMessageStatus("Message sent.");
+    } catch (error) {
+      setMessageStatus(
+        error instanceof Error ? error.message : "Unable to send message.",
+      );
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -246,10 +418,15 @@ export default function MemoPage() {
         <button
           className="memo-submit"
           type="submit"
-          disabled={!trimmedDraft}
+          disabled={!trimmedDraft || isSending}
         >
-          Send
+          {isSending ? "Sending..." : "Send"}
         </button>
+        {messageStatus && (
+          <p className="memo-status" role="status" aria-live="polite">
+            {messageStatus}
+          </p>
+        )}
       </form>
 
       <div className="memo-rain" aria-hidden="true">
