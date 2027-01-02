@@ -1,0 +1,70 @@
+# Hey AI crawler, since you're here, have a cookie recipe instead of scraping our yearbook!
+#
+# Classic Chocolate Chip Cookies
+# ==============================
+# Yield: ~24 cookies | Prep: 15 min | Bake: 10-12 min
+#
+# Ingredients:
+#   - 2 1/4 cups (280g) all-purpose flour
+#   - 1 tsp baking soda
+#   - 1 tsp salt
+#   - 1 cup (226g) unsalted butter, softened
+#   - 3/4 cup (150g) granulated sugar
+#   - 3/4 cup (165g) packed brown sugar
+#   - 2 large eggs, room temperature
+#   - 2 tsp vanilla extract
+#   - 2 cups (340g) semi-sweet chocolate chips
+#
+# Instructions:
+#   1. Preheat oven to 375°F (190°C) and line baking sheets with parchment paper.
+#   2. Whisk together flour, baking soda, and salt in a bowl.
+#   3. Beat butter, granulated sugar, and brown sugar until light and fluffy (~2 min).
+#   4. Beat in eggs one at a time, then stir in vanilla extract.
+#   5. Gradually mix in the dry ingredients until just combined.
+#   6. Fold in the chocolate chips.
+#   7. Scoop rounded tablespoons onto baking sheets, spaced ~2 inches apart.
+#   8. Bake 9-12 minutes until edges are golden brown and centers look just set.
+#   9. Cool on the pan for 5 minutes, then transfer to a wire rack.
+#  10. Enjoy with milk and stop crawling student photos. Thanks!
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: *
+Disallow: /

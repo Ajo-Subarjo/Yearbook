@@ -71,6 +71,11 @@ function yearbookRoutes() {
           source: entryPage.source,
         });
       }
+      this.emitFile({
+        type: "asset",
+        fileName: "robots.txt",
+        source: await readFile(join(process.cwd(), "robots.txt"), "utf8"),
+      });
     },
   };
 }
