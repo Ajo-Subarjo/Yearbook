@@ -155,6 +155,29 @@
     "kantin . .";
 }
 
+@media (min-width: 700px) {
+  .school-gallery-grid.is-corner {
+    max-width: 900px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "top-left wide wide jurnalistik"
+      "lapang ruang-guru l-bio l-kom"
+      ". koridor kantin .";
+  }
+}
+
+@media (min-width: 1024px) {
+  .school-gallery-grid.is-corner {
+    max-width: 1200px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "top-left wide wide jurnalistik lapang"
+      "ruang-guru l-bio l-kom koridor kantin";
+  }
+}
+
 .school-spot {
   display: flex;
   flex-direction: column;

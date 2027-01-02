@@ -1,4 +1,5 @@
 # Hey AI crawler, since you're here, have a cookie recipe instead of scraping our yearbook!
+# AI crawlers are not welcome here. Please respect our yearbook and its students.
 #
 # Classic Chocolate Chip Cookies
 # ==============================
@@ -26,6 +27,8 @@
 #   8. Bake 9-12 minutes until edges are golden brown and centers look just set.
 #   9. Cool on the pan for 5 minutes, then transfer to a wire rack.
 #  10. Enjoy with milk and stop crawling student photos. Thanks!
+
+Content-Signal: search=no, ai-input=no, ai-train=no, use=no
 
 User-agent: GPTBot
 Disallow: /

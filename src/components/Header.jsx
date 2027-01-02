@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import logo from "../assets/LOGO.png";
 import "../styles/header.css";
 
@@ -18,61 +19,86 @@ export default function Header({
   isPesanPage,
   isMemoPage,
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
+
+  const links = [
+    { label: "Extraculiculer", href: extracurricularHref, active: isExtracurricularPage },
+    { label: "Guru", href: guruHref, active: isGuruPage },
+    { label: "Sejarah", href: sejarahHref, active: isSejarahPage },
+    { label: "Doverty", href: dovertyHref, active: isDovertyPage },
+    { label: "Celebration", href: celebrationHref, active: isCelebrationPage },
+    { label: "Pesan", href: pesanHref, active: isPesanPage },
+    { label: "Memo", href: memoHref, active: isMemoPage },
+  ];
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    }
+
+    function handlePointerDown(event) {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [menuOpen]);
+
+  function handleHomeClick() {
+    setMenuOpen(false);
+    onGoHome();
+  }
+
   return (
-    <header className="headbar">
-      <button className="headbar-title" type="button" onClick={onGoHome}>
+    <header className="headbar" ref={headerRef}>
+      <button className="headbar-title" type="button" onClick={handleHomeClick}>
         <img src={logo} alt="" />
         EXVERTY
       </button>
-      <a
-        className="headbar-link"
-        href={extracurricularHref}
-        aria-current={isExtracurricularPage ? "page" : undefined}
+
+      <nav
+        id="headbar-nav"
+        className={`headbar-nav${menuOpen ? " is-open" : ""}`}
+        aria-label="Main navigation"
       >
-        Extraculiculer
-      </a>
-      <a
-        className="headbar-link"
-        href={guruHref}
-        aria-current={isGuruPage ? "page" : undefined}
+        {links.map((link) => (
+          <a
+            key={link.label}
+            className="headbar-link"
+            href={link.href}
+            aria-current={link.active ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <button
+        className={`headbar-burger${menuOpen ? " is-open" : ""}`}
+        type="button"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={menuOpen}
+        aria-controls="headbar-nav"
+        onClick={() => setMenuOpen((open) => !open)}
       >
-        Guru
-      </a>
-      <a
-        className="headbar-link"
-        href={sejarahHref}
-        aria-current={isSejarahPage ? "page" : undefined}
-      >
-        Sejarah
-      </a>
-      <a
-        className="headbar-link"
-        href={dovertyHref}
-        aria-current={isDovertyPage ? "page" : undefined}
-      >
-        Doverty
-      </a>
-      <a
-        className="headbar-link"
-        href={celebrationHref}
-        aria-current={isCelebrationPage ? "page" : undefined}
-      >
-        Celebration
-      </a>
-      <a
-        className="headbar-link"
-        href={pesanHref}
-        aria-current={isPesanPage ? "page" : undefined}
-      >
-        Pesan
-      </a>
-      <a
-        className="headbar-link"
-        href={memoHref}
-        aria-current={isMemoPage ? "page" : undefined}
-      >
-        Memo
-      </a>
+        <span />
+        <span />
+        <span />
+      </button>
     </header>
   );
 }
+
